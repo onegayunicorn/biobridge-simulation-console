@@ -1,0 +1,1007 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f4d37">
+  <meta name="description" content="Synthetic EEG/EMG signal-to-device simulation console. No hardware, no diagnosis, no physical control.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <title>BioBridge — Simulation Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l2-7 4 14 3-11 3 8 2-4h2"></path></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-5"></path></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4V4ZM20 4h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4V4Z"></path></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"></path></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"></path></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"></rect></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"></path></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"></path></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"></path></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6m0-10v1"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"></path></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2c3 2 4 5 4 8 0 3-1.5 5.5-4 8-2.5-2.5-4-5-4-8 0-3 1-6 4-8Z"></path><path d="M8 12c-2 1-3 3-3 5 2 0 4-1 5-3M16 12c2 1 3 3 3 5-2 0-4-1-5-3"></path><circle cx="12" cy="9" r="1.6"></circle></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3Z"></path></symbol>
+  </svg>
+
+  <a class="skip-link" href="#mainContent" data-i18n="common.skip">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-view="architecture" aria-label="BioBridge home" data-i18n-aria-label="common.home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>BioBridge</strong><small data-i18n="common.console">Simulation console</small></span>
+      </button>
+      <div class="topbar-meta">
+        <span class="simulation-badge"><span class="status-dot"></span><span data-i18n="common.simulationOnly">Simulation only</span></span>
+        <span class="local-badge"><svg class="icon"><use href="#i-lock"></use></svg><span data-i18n="common.localSession">Local session</span></span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Primary navigation" data-i18n-aria-label="common.primaryNavigation">
+        <nav class="main-nav">
+          <button class="nav-item active" type="button" data-view="architecture" aria-current="page"><svg class="icon"><use href="#i-grid"></use></svg><span data-i18n="nav.architecture">Architecture</span></button>
+          <button class="nav-item" type="button" data-view="lab"><svg class="icon"><use href="#i-wave"></use></svg><span data-i18n="nav.lab">Signal lab</span><span id="navRunDot" class="nav-run-dot" hidden=""></span></button>
+          <button class="nav-item" type="button" data-view="drivers"><svg class="icon"><use href="#i-box"></use></svg><span data-i18n="nav.drivers">Driver catalog</span></button>
+          <button class="nav-item" type="button" data-view="protocol"><svg class="icon"><use href="#i-wave"></use></svg><span data-i18n="nav.protocol">Protocol lab</span></button>
+          <button class="nav-item" type="button" data-view="kernel"><svg class="icon"><use href="#i-box"></use></svg><span data-i18n="nav.kernel">Sensor kernel</span></button>
+          <button class="nav-item" type="button" data-view="repos"><svg class="icon"><use href="#i-book"></use></svg><span data-i18n="nav.repos">Repo bridge</span></button>
+          <button class="nav-item" type="button" data-view="deploy"><svg class="icon"><use href="#i-rocket"></use></svg><span data-i18n="nav.deploy">Deploy</span></button>
+          <button class="nav-item" type="button" data-view="governance"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.governance">Safety &amp; consent</span></button>
+          <button class="nav-item" type="button" data-view="production"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.production">Production review</span></button>
+          <button class="nav-item" type="button" data-view="interlocks"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.interlocks">SG1–SG5 validator</span></button>
+          <button class="nav-item" type="button" data-view="submission"><svg class="icon"><use href="#i-book"></use></svg><span data-i18n="nav.submission">Submission review</span></button>
+          <button class="nav-item" type="button" data-view="docs"><svg class="icon"><use href="#i-book"></use></svg><span data-i18n="nav.docs">Documentation</span></button>
+        </nav>
+        <div class="sidebar-note">
+          <svg class="icon"><use href="#i-shield"></use></svg>
+          <strong data-i18n="common.privacyTitle">Private by default</strong>
+          <p data-i18n="common.privacyText">No network requests or raw signal storage. Device sensors are read only when you start the kernel pipeline.</p>
+        </div>
+        <p class="version-label">BIOBRIDGE CORE · v1.0</p>
+      </aside>
+
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <section id="view-architecture" class="view active" aria-labelledby="architectureTitle">
+          <div class="page-heading split-heading">
+            <div><p class="eyebrow" data-i18n="architecture.eyebrow">OPEN-SOURCE BCI FRAMEWORK</p><h1 id="architectureTitle"><span data-i18n="architecture.titleLine1">From signal to action.</span><br><span data-i18n="architecture.titleLine2">Safely.</span></h1><p class="page-description" data-i18n="architecture.description">Explore a modular, event-driven architecture for non-invasive biosignals—without connecting to hardware.</p></div>
+            <div class="heading-actions"><button class="button primary" type="button" data-action="open-lab"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="architecture.openLab">Open signal lab</span></button><button class="button secondary" type="button" data-action="open-governance" data-i18n="architecture.safetyModel">Read safety model</button></div>
+          </div>
+
+          <div class="architecture-layout">
+            <article class="card architecture-card">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="architecture.coreKicker">EVENT-DRIVEN CORE</p><h2 data-i18n="architecture.coreTitle">One bus. Clear boundaries.</h2></div><span class="tag neutral" data-i18n="architecture.referenceModel">Reference model</span></div>
+              <div class="architecture-canvas">
+                <div class="arch-column">
+                  <p class="arch-label" data-i18n="architecture.producers">PRODUCERS</p>
+                  <button class="arch-node sensor-node" type="button" data-inspect="sensors"><span class="node-icon"><svg class="icon"><use href="#i-wave"></use></svg></span><span><strong data-i18n="architecture.sensors">Sensors layer</strong><small data-i18n="architecture.sensorTypes">EEG · EMG · Heart rate</small></span><span class="node-arrow">↗</span></button>
+                  <div class="driver-stack"><span>BaseSensor</span><span>OpenBCI</span><span>Muse</span><span>Myo</span></div>
+                </div>
+                <div class="flow-connector" aria-hidden="true"><span></span><svg class="icon"><use href="#i-arrow"></use></svg></div>
+                <div class="arch-column core-column">
+                  <p class="arch-label" data-i18n="architecture.orchestration">ORCHESTRATION</p>
+                  <button class="arch-node core-node" type="button" data-inspect="manager"><span class="node-icon"><svg class="icon"><use href="#i-grid"></use></svg></span><span><strong data-i18n="architecture.manager">Manager</strong><small data-i18n="architecture.managerSub">Loads drivers · routes events</small></span></button>
+                  <div class="core-pair"><button class="arch-node compact" type="button" data-inspect="scheduler"><strong data-i18n="architecture.scheduler">Scheduler</strong><small data-i18n="architecture.schedulerSub">Async tasks</small></button><button class="arch-node compact" type="button" data-inspect="eventbus"><strong data-i18n="architecture.eventBus">Event bus</strong><small data-i18n="architecture.eventBusSub">Queues &amp; topics</small></button></div>
+                  <button class="arch-node security-node" type="button" data-inspect="security"><svg class="icon"><use href="#i-shield"></use></svg><span><strong data-i18n="architecture.security">Security &amp; consent</strong><small data-i18n="architecture.securitySub">Fail-closed guardrails</small></span></button>
+                </div>
+                <div class="flow-connector" aria-hidden="true"><span></span><svg class="icon"><use href="#i-arrow"></use></svg></div>
+                <div class="arch-column">
+                  <p class="arch-label" data-i18n="architecture.consumers">CONSUMERS</p>
+                  <button class="arch-node device-node" type="button" data-inspect="devices"><span class="node-icon"><svg class="icon"><use href="#i-box"></use></svg></span><span><strong data-i18n="architecture.devices">Devices layer</strong><small data-i18n="architecture.deviceTypes">BLE · Serial · GPIO · VR</small></span><span class="node-arrow">↗</span></button>
+                  <div class="driver-stack"><span>BLEDevice</span><span>ArduinoLED</span><span>VRGlasses</span></div>
+                </div>
+              </div>
+              <button class="logger-strip" type="button" data-inspect="logger"><svg class="icon"><use href="#i-book"></use></svg><span><strong data-i18n="architecture.logger">Structured logger</strong><small data-i18n="architecture.loggerSub">Rotating files · JSON output · redaction</small></span><span class="tag neutral" data-i18n="architecture.crossCutting">Cross-cutting</span></button>
+              <p class="diagram-hint"><svg class="icon"><use href="#i-info"></use></svg><span data-i18n="architecture.hint">Select any module to inspect its contract.</span></p>
+            </article>
+
+            <aside class="card inspector-card" aria-live="polite">
+              <p id="inspectorEyebrow" class="section-kicker"></p><h2 id="inspectorTitle"></h2><p id="inspectorDescription" class="inspector-description"></p>
+              <ul id="inspectorList" class="check-list"></ul>
+              <div class="inspector-footer"><span class="tag neutral" id="inspectorTag"></span><p id="inspectorFooter"></p></div>
+            </aside>
+          </div>
+
+          <div class="principle-grid">
+            <article class="principle-card"><span class="principle-number">01</span><h3 data-i18n="architecture.principleOneTitle">Non-invasive by design</h3><p data-i18n="architecture.principleOneText">Commercial EEG, EMG, and heart-rate sensors only. No implants or medical claims.</p></article>
+            <article class="principle-card"><span class="principle-number">02</span><h3 data-i18n="architecture.principleTwoTitle">Extensible at the edges</h3><p data-i18n="architecture.principleTwoText">Small driver contracts keep the core independent from any single vendor.</p></article>
+            <article class="principle-card"><span class="principle-number">03</span><h3 data-i18n="architecture.principleThreeTitle">Safety before output</h3><p data-i18n="architecture.principleThreeText">Consent gates startup; poor signal quality returns every output to neutral.</p></article>
+          </div>
+        </section>
+
+        <section id="view-lab" class="view" aria-labelledby="labTitle" hidden="">
+          <div class="page-heading split-heading compact-heading"><div><p class="eyebrow" data-i18n="lab.eyebrow">DETERMINISTIC-ISH, DELIBERATELY SYNTHETIC</p><h1 id="labTitle" data-i18n="lab.title">Synthetic signal lab</h1><p class="page-description" data-i18n="lab.description">Generate a waveform, extract a simple feature, and route it to a virtual LED. Nothing leaves this tab.</p></div><span class="tag warning" data-i18n="lab.notMeasurement">Not a physical measurement</span></div>
+          <div class="lab-layout">
+            <div class="lab-main">
+              <article class="card chart-card">
+                <div class="card-header chart-header"><div><p class="section-kicker" id="channelKicker"></p><h2 id="channelTitle"></h2></div><div class="live-reading"><span id="channelValue">—</span><small id="channelUnit"></small></div></div>
+                <div class="source-tabs" role="group" aria-label="Signal source" data-i18n-aria-label="lab.sourceGroup"><button type="button" class="source-tab active" data-source="eeg" aria-pressed="true" data-i18n="lab.eeg">EEG · Alpha band</button><button type="button" class="source-tab" data-source="emg" aria-pressed="false" data-i18n="lab.emg">EMG · Gesture burst</button></div>
+                <div class="chart-wrap"><canvas id="signalCanvas" role="img" aria-label="Synthetic signal waveform" data-i18n-aria-label="lab.canvasLabel"></canvas><div id="chartEmpty" class="chart-empty"><svg class="icon"><use href="#i-wave"></use></svg><h3 data-i18n="lab.chartEmptyTitle">Your waveform starts here</h3><p data-i18n="lab.chartEmptyText">Choose a scenario, acknowledge consent, then start the local simulation.</p><button id="chartStartButton" class="button secondary small" type="button" data-i18n="lab.chartEmptyAction">Configure &amp; start</button></div></div>
+                <div class="chart-footer"><span><i class="legend-line"></i><span id="chartLegend"></span></span><span data-i18n="lab.chartMeta">250 Hz · 1 s window · synthetic</span></div>
+              </article>
+
+              <div class="metric-grid">
+                <article class="card metric-card"><div class="metric-label"><span data-i18n="lab.signalQuality">Signal quality</span><span id="qualityState" class="tag neutral"></span></div><strong id="qualityValue" class="metric-value">—</strong><div class="meter"><span id="qualityMeter"></span></div><small data-i18n="lab.qualityHint">Safety stop below 40% for 3 windows</small></article>
+                <article class="card metric-card"><div class="metric-label"><span id="featureLabel"></span><span class="tag neutral" data-i18n="lab.modelled">Modelled</span></div><strong id="featureValue" class="metric-value">—</strong><div class="meter feature-meter"><span id="featureMeter"></span><i id="thresholdMarker"></i></div><small id="featureHint"></small></article>
+                <article class="card metric-card"><div class="metric-label"><span data-i18n="lab.packets">Processed windows</span></div><strong id="packetValue" class="metric-value">0</strong><div class="packet-pulse" id="packetPulse"><span></span><span></span><span></span><span></span><span></span></div><small data-i18n="lab.packetHint">One feature event per window</small></article>
+              </div>
+
+              <article class="card output-card">
+                <div class="output-copy"><p class="section-kicker" data-i18n="lab.virtualOutput">VIRTUAL OUTPUT</p><h2 data-i18n="lab.outputTitle">Arduino LED · BLE characteristic</h2><p data-i18n="lab.outputDescription">A simulated single-byte write: 0x01 for on, 0x00 for off.</p><div class="output-actions"><button id="ledToggle" class="button secondary small" type="button" disabled=""><span id="ledToggleText"></span></button><button id="pingButton" class="button ghost small" type="button" disabled="" data-i18n="lab.pingDevice">Ping device</button></div></div>
+                <div class="led-assembly"><div id="ledVisual" class="led-visual" aria-hidden="true"><span></span></div><div><strong id="ledState"></strong><small data-i18n="lab.neutralDefault">Neutral by default</small></div></div>
+              </article>
+            </div>
+
+            <aside class="card control-panel">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="lab.configuration">RUN CONFIGURATION</p><h2 data-i18n="lab.controlTitle">Set the boundaries</h2></div><span id="runIndicator" class="status-dot"></span></div>
+              <div class="control-group"><label for="scenarioSelect" data-i18n="lab.scenario">Signal scenario</label><select id="scenarioSelect"><option value="stable" data-i18n="lab.stable">Stable · clean synthetic signal</option><option value="noisy" data-i18n="lab.noisy">Noisy · elevated artifacts</option><option value="dropout" data-i18n="lab.dropout">Dropout · trigger safety stop</option></select><p class="field-hint" id="scenarioHint"></p></div>
+              <div class="control-group"><label for="modeSelect" data-i18n="lab.outputMode">Output mode</label><select id="modeSelect"><option value="automatic" data-i18n="lab.automatic">Automatic · feature threshold</option><option value="manual" data-i18n="lab.manual">Manual · virtual LED only</option><option value="disabled" data-i18n="lab.disabled">Disabled · observe only</option></select></div>
+              <div class="control-group"><div class="label-row"><label for="thresholdRange" data-i18n="lab.threshold">Feature threshold</label><output id="thresholdValue" for="thresholdRange">50</output></div><input id="thresholdRange" type="range" min="10" max="90" value="50" step="1"><div class="range-labels"><span>10</span><span>90</span></div></div>
+              <p class="field-hint" data-i18n="lab.stabilityNote">Automatic output is debounced: it needs a feature 8 points past the threshold for 2 windows, with at least 4.8 s between changes, so the virtual LED cannot chatter.</p>
+              <label class="consent-check" for="consentCheckbox"><input id="consentCheckbox" type="checkbox"><span class="custom-check"><svg class="icon"><use href="#i-check"></use></svg></span><span><strong data-i18n="lab.consentTitle">I understand this is a simulation</strong><small data-i18n="lab.consentText">No human subject, hardware, diagnosis, or physical control is involved.</small></span></label>
+              <button id="startButton" class="button primary full" type="button"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="lab.start">Start simulation</span></button>
+              <button id="stopButton" class="button danger full" type="button" disabled=""><svg class="icon"><use href="#i-stop"></use></svg><span data-i18n="lab.stop">Stop &amp; return to neutral</span></button>
+              <div class="run-status"><span id="runStatusDot" class="status-dot"></span><div><strong id="runStatusText"></strong><small id="runStatusDetail"></small></div></div>
+              <p class="control-footnote"><svg class="icon"><use href="#i-lock"></use></svg><span data-i18n="lab.localNote">Run summaries stay in this browser. Raw waveform windows are never saved.</span></p>
+            </aside>
+          </div>
+
+          <article class="card recovery-card" aria-labelledby="recoveryTitle">
+            <div class="card-header recovery-header">
+              <div><p class="section-kicker" data-i18n="recovery.kicker">RECOVERY WINDOW REVIEW</p><h2 id="recoveryTitle" data-i18n="recovery.title">Test the three-clean-window lockout release</h2><p data-i18n="recovery.description">After a dropout safety stop, evaluate six scripted synthetic quality/feature pairs. A poor window resets the consecutive-clean count; the latch releases on the sixth window.</p></div>
+              <div class="inline-actions"><button id="recoveryRun" class="button primary small" type="button" disabled=""><svg class="icon"><use href="#i-play"></use></svg><span id="recoveryRunText"></span></button><button id="recoveryCancel" class="button danger small" type="button" data-i18n="recovery.cancel" hidden="">Cancel review</button><button id="recoveryExport" class="button secondary small" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="recovery.export">Export evidence</span></button></div>
+            </div>
+            <dl class="recovery-flags"><div><dt>command_authorized</dt><dd data-i18n="recovery.false">FALSE</dd></div><div><dt>hardware_authorized</dt><dd data-i18n="recovery.false">FALSE</dd></div><div><dt>release_authorized</dt><dd data-i18n="recovery.false">FALSE</dd></div><div><dt>virtual_output</dt><dd>0x00</dd></div></dl>
+            <div class="recovery-status" aria-live="polite" aria-atomic="true"><span id="recoveryStatusTag" class="tag neutral"></span><div><strong id="recoveryStatusTitle"></strong><p id="recoveryStatusDetail"></p></div></div>
+            <div class="recovery-progress-row"><div id="recoveryProgress" class="recovery-progress" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" data-i18n-aria-label="recovery.progressLabel" aria-label="Consecutive clean recovery windows"><span id="recoveryClean1"></span><span id="recoveryClean2"></span><span id="recoveryClean3"></span></div><strong id="recoveryCount"></strong></div>
+            <p id="recoveryEmpty" class="empty-state" hidden=""></p>
+            <ol id="recoveryResults" class="recovery-results" data-i18n-aria-label="recovery.resultsLabel" hidden="" aria-label="Recovery window results"></ol>
+            <p class="recovery-footnote" data-i18n="recovery.footnote">Scripted qualities: 92, 88, 24, 91, 90, 93. Scripted features: 42, 38, 12, 44, 41, 46—all below threshold 50. No output is published. Clearing this review latch never starts a run or authorizes hardware.</p>
+          </article>
+
+          <div class="lower-lab-grid">
+            <article class="card log-card"><div class="card-header"><div><p class="section-kicker" data-i18n="lab.eventStream">EVENT STREAM</p><h2 data-i18n="lab.logTitle">Structured session log</h2></div><div class="inline-actions"><button id="exportLogButton" class="icon-button" type="button" aria-label="Export log" data-i18n-aria-label="lab.exportLog" disabled=""><svg class="icon"><use href="#i-download"></use></svg></button><button id="clearLogButton" class="icon-button" type="button" aria-label="Clear log" data-i18n-aria-label="lab.clearLog" disabled=""><svg class="icon"><use href="#i-trash"></use></svg></button></div></div><div id="eventLog" class="event-log" role="log" aria-live="polite"></div><p id="logEmpty" class="empty-state" data-i18n="lab.logEmpty">Run the simulator to see timestamped events here.</p></article>
+            <article class="card history-card"><div class="card-header"><div><p class="section-kicker" data-i18n="lab.localHistory">LOCAL HISTORY</p><h2 data-i18n="lab.historyTitle">Run summaries</h2></div><button id="clearHistoryButton" class="button ghost small" type="button" data-i18n="lab.clearHistory">Clear</button></div><div id="runHistory" class="run-history"></div><p id="historyEmpty" class="empty-state" data-i18n="lab.historyEmpty" hidden="">No run summaries saved.</p></article>
+          </div>
+        </section>
+
+        <section id="view-drivers" class="view" aria-labelledby="driversTitle" hidden="">
+          <div class="page-heading"><p class="eyebrow" data-i18n="drivers.eyebrow">PLUGGABLE BY CONTRACT</p><h1 id="driversTitle" data-i18n="drivers.title">Driver catalog</h1><p class="page-description" data-i18n="drivers.description">Inspect reference interfaces for sensors, output devices, and signal-quality utilities. Hardware adapters are documentation only in this console.</p></div>
+          <div class="catalog-toolbar"><label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only" data-i18n="drivers.searchLabel">Search drivers</span><input id="driverSearch" type="search" placeholder="Search drivers" data-i18n-placeholder="drivers.searchPlaceholder"></label><label class="filter-field"><span class="sr-only" data-i18n="drivers.filterLabel">Filter drivers</span><select id="driverFilter"><option value="all" data-i18n="drivers.all">All modules</option><option value="sensor" data-i18n="drivers.sensors">Sensors</option><option value="device" data-i18n="drivers.devices">Devices</option><option value="core" data-i18n="drivers.core">Core &amp; utilities</option></select></label><span id="driverCount" class="tag neutral"></span></div>
+          <div class="catalog-layout"><div id="driverGrid" class="driver-grid"></div><p id="driverEmpty" class="card empty-state" data-i18n="drivers.empty" hidden="">No drivers match your search.</p>
+            <aside class="card driver-detail"><div class="card-header"><div><p id="driverDetailEyebrow" class="section-kicker"></p><h2 id="driverDetailTitle"></h2></div><button id="copyDriverButton" class="icon-button" type="button" aria-label="Copy interface" data-i18n-aria-label="drivers.copyInterface"><svg class="icon"><use href="#i-copy"></use></svg></button></div><p id="driverDetailDescription" class="inspector-description"></p><div class="method-block"><h3 data-i18n="drivers.contract">Interface contract</h3><ul id="driverMethods" class="method-list"></ul></div><pre class="code-block"><code id="driverCode"></code></pre><div class="safety-note"><svg class="icon"><use href="#i-shield"></use></svg><p id="driverSafety"></p></div></aside>
+          </div>
+        </section>
+
+        <section id="view-protocol" class="view" aria-labelledby="protocolTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="protocol.eyebrow">SEMANTIC · SPATIAL · BINARY</p><h1 id="protocolTitle" data-i18n="protocol.title">Protocol workbench</h1><p class="page-description" data-i18n="protocol.description">Build a synthetic token, shape a four-channel I/Q pattern, and inspect a CRC-16 frame. No radio transmission occurs.</p></div>
+            <span id="protocolSelfTest" class="tag neutral"></span>
+          </div>
+          <div class="protocol-layout">
+            <form id="protocolForm" class="card protocol-controls">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="protocol.stepOne">01 · SEMANTIC TOKEN</p><h2 data-i18n="protocol.controlsTitle">Define the reference</h2></div></div>
+              <div class="control-group"><label for="tokenSelect" data-i18n="protocol.tokenLabel">Token</label><select id="tokenSelect"><option value="1" data-i18n="protocol.token.ready">CMD_READY</option><option value="2" data-i18n="protocol.token.ack">CMD_ACK</option><option value="3" data-i18n="protocol.token.wave">GESTURE_WAVE</option><option value="4" data-i18n="protocol.token.push">GESTURE_PUSH</option><option value="10" data-i18n="protocol.token.waveHand">GESTURE_WAVE_HAND</option><option value="11" data-i18n="protocol.token.reach">GESTURE_REACH</option><option value="20" data-i18n="protocol.token.calm">STATE_CALM</option><option value="21" data-i18n="protocol.token.attentive">STATE_ATTENTIVE</option></select><p id="tokenDescription" class="field-hint"></p><span id="tokenThreshold" class="tag neutral"></span></div>
+              <div class="control-group"><div class="label-row"><label for="confidenceRange" data-i18n="protocol.confidence">Modeled confidence</label><output id="confidenceValue" for="confidenceRange">80%</output></div><input id="confidenceRange" type="range" min="0" max="100" value="80"></div>
+              <div class="protocol-divider"></div>
+              <p class="section-kicker" data-i18n="protocol.stepTwo">02 · SPATIAL I/Q MODEL</p>
+              <div class="control-group"><div class="label-row"><label for="directionRange" data-i18n="protocol.direction">Source direction</label><output id="directionValue" for="directionRange">0°</output></div><input id="directionRange" type="range" min="-90" max="90" value="0"><div class="range-labels"><span>-90°</span><span>90°</span></div></div>
+              <div class="control-group"><div class="label-row"><label for="intensityRange" data-i18n="protocol.intensity">Pattern intensity</label><output id="intensityValue" for="intensityRange">100%</output></div><input id="intensityRange" type="range" min="10" max="100" value="100"></div>
+              <p class="field-hint" data-i18n="protocol.modelNote">Illustrative 2.45 GHz model with four antennas at λ/2 spacing. This is not an RF design or transmission.</p>
+              <div class="protocol-form-actions"><button class="button primary" type="submit"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="protocol.compile">Compile frame</span></button><button id="protocolReset" class="button ghost" type="button" data-i18n="protocol.reset">Reset</button></div>
+            </form>
+            <article class="card iq-card">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="protocol.constellationKicker">ILLUSTRATIVE CONSTELLATION</p><h2 data-i18n="protocol.constellationTitle">Four modeled channels</h2></div><span class="tag neutral">I / Q</span></div>
+              <div class="iq-canvas-wrap"><canvas id="iqCanvas" role="img" data-i18n-aria-label="protocol.canvasLabel" aria-label="Four-channel synthetic I/Q constellation"></canvas></div>
+              <ul id="iqChannels" class="iq-channels"></ul>
+            </article>
+            <article class="card frame-card">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="protocol.stepThree">03 · BINARY FRAME</p><h2 data-i18n="protocol.frameTitle">Compile, then inspect</h2></div><span id="frameStatus" class="tag neutral"></span></div>
+              <p class="field-hint" data-i18n="protocol.frameHint">Compile to freeze the current values into a local reference frame.</p>
+              <pre class="frame-hex"><code id="frameHex"></code></pre>
+              <p id="frameMeta" class="frame-meta"></p>
+              <div class="frame-actions"><button id="decodeFrameButton" class="button secondary small" type="button" disabled="" data-i18n="protocol.decode">Decode &amp; verify</button><button id="corruptFrameButton" class="button ghost small" type="button" disabled="" data-i18n="protocol.corruptFrame">Test corruption</button></div>
+              <div id="decodeResult" class="decode-result" aria-live="polite" hidden=""><div><span id="decodeStatus" class="tag neutral"></span><p id="decodeReason"></p></div><dl><div><dt data-i18n="protocol.decodedToken">Token</dt><dd id="decodeToken"></dd></div><div><dt data-i18n="protocol.decodedConfidence">Confidence</dt><dd id="decodeConfidence"></dd></div></dl><p id="decodeCrc" class="frame-meta"></p></div>
+              <div class="frame-footer"><button id="copyFrameButton" class="button ghost small" type="button" disabled=""><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="protocol.copy">Copy hex</span></button><button id="exportFrameButton" class="button ghost small" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="protocol.export">Export JSON</span></button></div>
+            </article>
+          </div>
+          <article class="card ethics-banner protocol-note"><svg class="icon"><use href="#i-info"></use></svg><div><h2 data-i18n="protocol.boundaryTitle">A software reference, not a biological interface</h2><p data-i18n="protocol.boundaryText">Tokens and I/Q values here are deterministic teaching examples. They do not decode gestures, measure people, validate RF hardware, or authorize commands.</p></div></article>
+        </section>
+
+        <section id="view-governance" class="view" aria-labelledby="governanceTitle" hidden="">
+          <div class="page-heading split-heading compact-heading"><div><p class="eyebrow" data-i18n="governance.eyebrow">ETHICS ARE AN INTERFACE</p><h1 id="governanceTitle" data-i18n="governance.title">Consent before computation.</h1><p class="page-description" data-i18n="governance.description">A safe BCI scaffold starts with boundaries: informed participation, minimal data, reversible output, and an explicit stop path.</p></div><button class="button secondary" type="button" data-action="review-consent" data-i18n="governance.reviewConsent">Review consent checklist</button></div>
+          <div class="governance-grid">
+            <article class="card privacy-card"><div class="card-header"><div><p class="section-kicker" data-i18n="governance.defaults">PRIVACY DEFAULTS</p><h2 data-i18n="governance.defaultsTitle">Less data. More trust.</h2></div><svg class="icon large-icon"><use href="#i-lock"></use></svg></div><dl class="privacy-list"><div><dt data-i18n="governance.rawSignals">Raw signals</dt><dd data-i18n="governance.neverSaved">Never saved</dd></div><div><dt data-i18n="governance.hardware">Hardware access</dt><dd data-i18n="governance.none">None</dd></div><div><dt data-i18n="governance.network">Network transmission</dt><dd data-i18n="governance.none">None</dd></div><div><dt data-i18n="governance.runSummaries">Run summaries</dt><dd data-i18n="governance.localOnly">Local browser only</dd></div><div><dt data-i18n="governance.consent">Consent</dt><dd id="governanceConsentStatus"></dd></div></dl></article>
+            <article class="card safety-card"><div class="card-header"><div><p class="section-kicker" data-i18n="governance.failClosed">FAIL-CLOSED SEQUENCE</p><h2 data-i18n="governance.safetyTitle">When quality drops, output stops.</h2></div><span class="tag warning">40% · 3 windows</span></div><ol class="safety-steps"><li><span>01</span><div><strong data-i18n="governance.stepOneTitle">Detect</strong><p data-i18n="governance.stepOneText">Flag a window when modeled signal quality falls below 40%.</p></div></li><li><span>02</span><div><strong data-i18n="governance.stepTwoTitle">Confirm</strong><p data-i18n="governance.stepTwoText">Require three consecutive poor windows to avoid a single-sample stop.</p></div></li><li><span>03</span><div><strong data-i18n="governance.stepThreeTitle">Neutralize</strong><p data-i18n="governance.stepThreeText">Force the virtual LED off and disable further output commands.</p></div></li><li><span>04</span><div><strong data-i18n="governance.stepFourTitle">Record</strong><p data-i18n="governance.stepFourText">End the run and save only a summary with the stop reason.</p></div></li></ol><button class="button secondary full" type="button" data-action="test-safety" data-i18n="governance.tryScenario">Try the dropout scenario</button></article>
+          </div>
+          <article class="card ethics-banner"><svg class="icon"><use href="#i-info"></use></svg><div><h2 data-i18n="governance.researchOnly">Research scaffold—not a medical device</h2><p data-i18n="governance.ethicsText">Real human testing requires informed consent, institutional review, privacy assessment, and compliance with local regulations. A modeled pass is not physical validation or safety certification.</p></div></article>
+          <article class="card data-controls"><div><h2 data-i18n="governance.dataControls">Your local data</h2><p data-i18n="governance.dataControlsText">Delete run summaries, preferences, production review marks, and submission reading acknowledgements stored by this miniapp. Consent is never persisted.</p></div><button id="deleteDataButton" class="button danger" type="button"><svg class="icon"><use href="#i-trash"></use></svg><span data-i18n="governance.deleteData">Delete local data</span></button></article>
+        </section>
+
+        <section id="view-production" class="view" aria-labelledby="productionTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="production.eyebrow">DOCUMENT REVIEW · NOT MANUFACTURING AUTHORIZATION</p><h1 id="productionTitle" data-i18n="production.title">Production safety review</h1><p class="page-description" data-i18n="production.description">Review the supplied ankle-band claims, seven assembly stations, and five release gates without executing tests or enabling hardware.</p></div>
+            <div class="heading-actions"><button id="productionOpenChecklist" class="button primary" type="button"><svg class="icon"><use href="#i-check"></use></svg><span data-i18n="production.openChecklist">Open documentation checklist</span></button></div>
+          </div>
+
+          <article class="card production-executive-summary">
+            <div><p class="section-kicker" data-i18n="production.executiveKicker">EXECUTIVE SUMMARY</p><h2 data-i18n="production.executiveTitle">Hold the production concept for redesign and evidence review.</h2><p data-i18n="production.executiveText">The proposal combines active electrical skin drive with claims of zero-current galvanic isolation. Its BOM, seven-station workflow, RLD calibration, and five release gates are unvalidated design targets—not proof of safety or readiness.</p></div>
+            <span class="tag danger" data-i18n="production.disposition">DISPOSITION: HOLD</span>
+          </article>
+
+          <article class="card production-disarmed" aria-label="Production authorization state" data-i18n-aria-label="production.authorizationLabel">
+            <div class="production-disarmed-heading"><svg class="icon large-icon"><use href="#i-lock"></use></svg><div><p class="section-kicker" data-i18n="production.lockedKicker">FIXED FAIL-CLOSED STATE</p><h2 data-i18n="production.lockedTitle">Disarmed. Unvalidated. Not released.</h2></div><span class="tag danger" data-i18n="production.reviewBlocked">RELEASE BLOCKED</span></div>
+            <dl class="production-flag-grid">
+              <div><dt>hardware_authorized</dt><dd id="productionHardwareFlag"></dd></div>
+              <div><dt>command_authorized</dt><dd id="productionCommandFlag"></dd></div>
+              <div><dt>release_authorized</dt><dd id="productionReleaseFlag"></dd></div>
+              <div><dt data-i18n="production.physicalTestLabel">Physical testing</dt><dd data-i18n="production.notPermitted">Not permitted</dd></div>
+            </dl>
+            <p data-i18n="production.lockedText">These values are fixed review boundaries, not interactive controls. No voltage, current, biological contact, or equipment instruction is generated here.</p>
+          </article>
+
+          <div class="production-tabs" role="tablist" aria-label="Production review sections" data-i18n-aria-label="production.tabsLabel">
+            <button id="productionTab-review" class="production-tab" type="button" role="tab" data-production-tab="review" aria-controls="productionPanel-review" aria-selected="true" data-i18n="production.tabReview">Safety review</button>
+            <button id="productionTab-bom" class="production-tab" type="button" role="tab" data-production-tab="bom" aria-controls="productionPanel-bom" aria-selected="false" tabindex="-1" data-i18n="production.tabBom">BOM &amp; transduction</button>
+            <button id="productionTab-stations" class="production-tab" type="button" role="tab" data-production-tab="stations" aria-controls="productionPanel-stations" aria-selected="false" tabindex="-1" data-i18n="production.tabStations">7 stations</button>
+            <button id="productionTab-gates" class="production-tab" type="button" role="tab" data-production-tab="gates" aria-controls="productionPanel-gates" aria-selected="false" tabindex="-1" data-i18n="production.tabGates">5 release gates</button>
+          </div>
+
+          <div id="productionPanel-review" class="production-panel" role="tabpanel" data-production-panel="review" aria-labelledby="productionTab-review">
+            <div class="finding-summary" aria-label="Finding severity counts" data-i18n-aria-label="production.findingSummaryLabel">
+              <div class="finding-summary-item critical"><strong id="productionCriticalCount">0</strong><span data-i18n="production.severity.critical">Critical</span></div>
+              <div class="finding-summary-item high"><strong id="productionHighCount">0</strong><span data-i18n="production.severity.high">High</span></div>
+              <div class="finding-summary-item medium"><strong id="productionMediumCount">0</strong><span data-i18n="production.severity.medium">Medium</span></div>
+              <p data-i18n="production.findingSummary">All findings remain open. This is an architectural consistency review, not a certification decision.</p>
+            </div>
+            <div id="productionFindings" class="finding-list"></div>
+          </div>
+
+          <div id="productionPanel-bom" class="production-panel" role="tabpanel" data-production-panel="bom" aria-labelledby="productionTab-bom" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="production.bom.kicker">SUPPLIED CLAIMS · NO VERIFIED PART NUMBERS</p><h2 data-i18n="production.bom.title">Component and transducer claims</h2></div><span class="tag warning" data-i18n="production.unvalidated">Unvalidated</span></div><p class="production-section-intro" data-i18n="production.bom.intro">The supplied text omits many numeric values during formatting. Entries below preserve its qualitative claims only; they are not a purchasable BOM or a fabrication specification.</p><div id="productionBomList" class="bom-list"></div></article>
+            <article class="card ethics-banner"><svg class="icon"><use href="#i-info"></use></svg><div><h2 data-i18n="production.rldTitle">RLD calibration is not established</h2><p data-i18n="production.rldText">No complete transfer function, electrode model, stability analysis, current-limit calculation, phantom fixture, measurement record, or acceptance criterion is supplied. RLD values therefore remain unvalidated design claims—not calibration parameters.</p></div></article>
+          </div>
+
+          <div id="productionPanel-stations" class="production-panel" role="tabpanel" data-production-panel="stations" aria-labelledby="productionTab-stations" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="production.stationsKicker">DOCUMENTATION REVIEW · NO LINE EXECUTION</p><h2 data-i18n="production.stationsTitle">Seven proposed assembly stations</h2></div><span id="productionStationProgress" class="tag neutral"></span></div><p class="production-section-intro" data-i18n="production.stationsIntro">Mark an item only after reading its review note. A checked box does not mean the station passed, was built, or is safe.</p><div id="productionStationList" class="checklist-grid"></div></article>
+          </div>
+
+          <div id="productionPanel-gates" class="production-panel" role="tabpanel" data-production-panel="gates" aria-labelledby="productionTab-gates" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="production.gatesKicker">G1–G5 · DESIGN TARGETS ONLY</p><h2 data-i18n="production.gatesTitle">Five proposed release gates</h2></div><span id="productionGateProgress" class="tag neutral"></span></div><p class="production-section-intro" data-i18n="production.gatesIntro">These G labels are release-gate labels in the pasted document. They are not interchangeable with the repository’s SG1–SG5 mandatory safety gates.</p><div id="productionGateList" class="checklist-grid"></div></article>
+          </div>
+
+          <article class="card production-review-footer">
+            <div class="production-progress-copy"><div><h2 data-i18n="production.progressTitle">Documentation review progress</h2><p id="productionProgressText"></p></div><span id="productionSaveStatus" class="production-save-status" role="status" aria-live="polite"></span></div>
+            <div id="productionProgressBar" class="production-progress-bar" role="progressbar" aria-label="Documentation items reviewed" data-i18n-aria-label="production.progressLabel" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><span id="productionProgressMeter"></span></div>
+            <p class="production-footer-note" data-i18n="production.progressNote">Review marks are saved locally when storage is available. They never authorize fabrication, human contact, calibration, or production release.</p>
+            <div class="production-actions"><button id="productionExportButton" class="button secondary" type="button"><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="production.export">Export review JSON</span></button><button id="productionResetButton" class="button danger" type="button" disabled=""><svg class="icon"><use href="#i-trash"></use></svg><span data-i18n="production.reset">Reset review marks</span></button></div>
+          </article>
+          <article class="card ethics-banner"><svg class="icon"><use href="#i-shield"></use></svg><div><h2 data-i18n="production.sourceTitle">Source and decision boundary</h2><p data-i18n="production.sourceText">Review is based on the specification pasted in chat. The linked NotebookLM page was not retrieved. Missing numbers are not reconstructed. Final disposition: HOLD—resolve critical findings and obtain independent engineering, biosafety, regulatory, and ethics review before any physical work.</p></div></article>
+        </section>
+
+        <section id="view-interlocks" class="view" aria-labelledby="interlocksTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="interlocks.eyebrow">SYNTHETIC INPUTS · FAIL-CLOSED REFERENCE</p><h1 id="interlocksTitle" data-i18n="interlocks.title">SG1–SG5 validation sweep</h1><p class="page-description" data-i18n="interlocks.description">Run deterministic software checks for command authorization, fixed hardware locks, invalid telemetry, timeout/link loss, and evidence provenance.</p></div>
+            <span class="tag warning" data-i18n="interlocks.softwareOnly">Software checks only</span>
+          </div>
+          <article class="card interlock-boundary">
+            <div><p class="section-kicker" data-i18n="interlocks.boundaryKicker">FIXED SIMULATION BOUNDARY</p><h2 data-i18n="interlocks.boundaryTitle">Disarmed by default. No physical path.</h2><p data-i18n="interlocks.boundaryText">The runner uses synthetic frames and an in-memory virtual output. It never accesses GPIO, sensors, a network, or an MQTT broker. Passing does not satisfy R1–R5 or G1–G5 and does not authorize hardware, human testing, or production.</p></div>
+            <dl class="interlock-flags"><div><dt>hardware_authorized</dt><dd data-i18n="interlocks.false">False</dd></div><div><dt>command_authorized</dt><dd data-i18n="interlocks.defaultFalse">Default false</dd></div><div><dt>release_authorized</dt><dd data-i18n="interlocks.false">False</dd></div></dl>
+          </article>
+          <div id="interlockGateCards" class="interlock-gate-grid" aria-label="Software interlock gates" data-i18n-aria-label="interlocks.gateGridLabel"></div>
+          <article class="card interlock-runner">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="interlocks.runnerKicker">DETERMINISTIC TEST SWEEP</p><h2 data-i18n="interlocks.runnerTitle">Run the local reference checks</h2></div><span class="tag neutral" data-i18n="interlocks.simulated">Simulated</span></div>
+            <p class="interlock-runner-intro" data-i18n="interlocks.runnerIntro">Each case starts from a fresh disarmed controller. Expected fault paths must clear command authorization and return virtual output to zero. Recovery never re-arms automatically.</p>
+            <div class="interlock-actions"><button id="interlockRun" class="button primary" type="button"><svg class="icon"><use href="#i-play"></use></svg><span id="interlockRunText">Run SG1–SG5 sweep</span></button><button id="interlockExport" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="interlocks.export">Export report JSON</span></button></div>
+            <p id="interlockStatus" class="interlock-status" role="status" aria-live="polite"></p>
+            <div class="interlock-summary"><div><strong id="interlockPassedCount">0</strong><span data-i18n="interlocks.passedLabel">Passed</span></div><div><strong id="interlockFailedCount">0</strong><span data-i18n="interlocks.failedLabel">Failed</span></div><div><strong id="interlockTotalCount">18</strong><span data-i18n="interlocks.totalLabel">Reference cases</span></div><p id="interlockProgressLabel"></p></div>
+            <div id="interlockProgress" class="interlock-progress" role="progressbar" aria-label="Passed reference checks" data-i18n-aria-label="interlocks.progressLabel" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0"><span id="interlockProgressMeter"></span></div>
+          </article>
+          <article class="card interlock-results-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="interlocks.resultsKicker">CASE-LEVEL RESULTS</p><h2 data-i18n="interlocks.resultsTitle">Expected denial and neutral output</h2></div></div>
+            <p id="interlockEmpty" class="empty-state" data-i18n="interlocks.empty">Run the sweep to see each synthetic input and its observed result.</p>
+            <ul id="interlockResults" class="interlock-results" hidden=""></ul>
+          </article>
+          <article class="card interlock-source-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="interlocks.sourceKicker">STANDALONE PYTHON · STANDARD LIBRARY</p><h2 data-i18n="interlocks.sourceTitle">Download validate_sg_interlocks.py</h2></div><span class="tag neutral">Python 3.9+</span></div>
+            <p data-i18n="interlocks.sourceIntro">The standalone script contains 19 deterministic cases, including an authorization-override test, and can optionally write its own local JSON report. It has no third-party dependencies and no hardware or network APIs.</p>
+            <pre class="code-block interlock-source"><code id="interlockSource"></code></pre>
+            <div class="scaffold-actions"><button id="interlockCopySource" class="button secondary small" type="button"><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="interlocks.copySource">Copy Python source</span></button><button id="interlockDownloadSource" class="button primary small" type="button"><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="interlocks.downloadSource">Download Python script</span></button></div>
+            <p class="field-hint" data-i18n="interlocks.sourceCommand">Run locally with: python validate_sg_interlocks.py --json sg-report.json</p>
+          </article>
+          <article class="card ethics-banner"><svg class="icon"><use href="#i-shield"></use></svg><div><h2 data-i18n="interlocks.provenanceTitle">Hashes provide tamper evidence, not certification</h2><p data-i18n="interlocks.provenanceText">The evidence chain labels every record SIMULATED DATA — NOT A PHYSICAL MEASUREMENT. A valid hash chain shows internal consistency only. Independent R1–R5 review, measured G1–G5 evidence, qualified oversight, and applicable approvals remain required before any physical work.</p></div></article>
+        </section>
+
+        <section id="view-submission" class="view" aria-labelledby="submissionTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="submission.eyebrow">EXTERNAL SUBMISSION · STATIC REVIEW ONLY</p><h1 id="submissionTitle" data-i18n="submission.title">Choromnius intake review</h1><p class="page-description" data-i18n="submission.description">Inventory the pasted manifest and excerpts, inspect concrete risks, and separate claims from evidence. Nothing is installed, executed, downloaded, or connected.</p></div>
+            <button id="submissionOpenInventory" class="button primary" type="button"><svg class="icon"><use href="#i-search"></use></svg><span data-i18n="submission.openInventory">Inspect file inventory</span></button>
+          </div>
+          <article class="card production-executive-summary">
+            <div><p class="section-kicker" data-i18n="submission.executiveKicker">EXECUTIVE DISPOSITION</p><h2 data-i18n="submission.executiveTitle">Do not deploy, fabricate, connect, or promote this submission as a health product.</h2><p data-i18n="submission.executiveText">The pasted ‘all systems go’ statement is unsupported by the material supplied here. Only ten source excerpts were provided; the remaining manifest entries are names, not verified files. Critical output, security, vehicle, and health-claim issues remain open.</p></div>
+            <span class="tag danger" data-i18n="submission.disposition">HOLD · NOT DEPLOYABLE</span>
+          </article>
+          <article class="card production-disarmed" aria-label="Submission authorization state" data-i18n-aria-label="submission.authorizationLabel">
+            <div class="production-disarmed-heading"><svg class="icon large-icon"><use href="#i-lock"></use></svg><div><p class="section-kicker" data-i18n="submission.lockedKicker">FIXED FAIL-CLOSED BOUNDARY</p><h2 data-i18n="submission.lockedTitle">Review isolated. All physical paths blocked.</h2></div><span class="tag danger" data-i18n="submission.releaseBlocked">RELEASE BLOCKED</span></div>
+            <dl class="production-flag-grid">
+              <div><dt>hardware_authorized</dt><dd id="submissionHardwareFlag"></dd></div>
+              <div><dt>command_authorized</dt><dd id="submissionCommandFlag"></dd></div>
+              <div><dt>release_authorized</dt><dd id="submissionReleaseFlag"></dd></div>
+              <div><dt data-i18n="submission.codeExecutionLabel">Submitted code execution</dt><dd data-i18n="submission.notExecuted">Not executed</dd></div>
+            </dl>
+            <p data-i18n="submission.lockedText">No firmware, SDK, CAN bus, serial port, web server, crypto service, AI endpoint, or external repository is accessed. Review acknowledgements record reading only; they do not close findings or approve deployment.</p>
+          </article>
+          <div class="submission-stat-grid" aria-label="Submission evidence counts" data-i18n-aria-label="submission.statsLabel">
+            <article class="card submission-stat"><strong id="submissionManifestCount">68</strong><span data-i18n="submission.manifestStat">Manifest paths indexed</span><small data-i18n="submission.manifestStatNote">Names transcribed, not file-verified</small></article>
+            <article class="card submission-stat"><strong id="submissionExcerptCount">10</strong><span data-i18n="submission.excerptStat">Source excerpts supplied</span><small data-i18n="submission.excerptStatNote">Reviewed as pasted text only</small></article>
+            <article class="card submission-stat"><strong id="submissionListedCount">59</strong><span data-i18n="submission.listedStat">Manifest-only entries</span><small data-i18n="submission.listedStatNote">Contents and existence unverified</small></article>
+            <article class="card submission-stat danger-stat"><strong>11</strong><span data-i18n="submission.findingsStat">Open review findings</span><small data-i18n="submission.findingsStatNote">No finding is closed by this console</small></article>
+          </div>
+          <div class="production-tabs" role="tablist" aria-label="Submission review sections" data-i18n-aria-label="submission.tabsLabel">
+            <button id="submissionTab-findings" class="production-tab" type="button" role="tab" data-submission-tab="findings" aria-controls="submissionPanel-findings" aria-selected="true" data-i18n="submission.tabFindings">Safety &amp; security</button>
+            <button id="submissionTab-inventory" class="production-tab" type="button" role="tab" data-submission-tab="inventory" aria-controls="submissionPanel-inventory" aria-selected="false" tabindex="-1" data-i18n="submission.tabInventory">File inventory</button>
+            <button id="submissionTab-claims" class="production-tab" type="button" role="tab" data-submission-tab="claims" aria-controls="submissionPanel-claims" aria-selected="false" tabindex="-1" data-i18n="submission.tabClaims">Claims register</button>
+            <button id="submissionTab-excerpts" class="production-tab" type="button" role="tab" data-submission-tab="excerpts" aria-controls="submissionPanel-excerpts" aria-selected="false" tabindex="-1" data-i18n="submission.tabExcerpts">Supplied excerpts</button>
+          </div>
+          <div id="submissionPanel-findings" class="production-panel" role="tabpanel" data-submission-panel="findings" aria-labelledby="submissionTab-findings">
+            <div class="finding-summary" aria-label="Finding severity counts" data-i18n-aria-label="submission.findingSummaryLabel">
+              <div class="finding-summary-item critical"><strong id="submissionCriticalCount">0</strong><span data-i18n="submission.severity.critical">Critical</span></div>
+              <div class="finding-summary-item high"><strong id="submissionHighCount">0</strong><span data-i18n="submission.severity.high">High</span></div>
+              <div class="finding-summary-item medium"><strong id="submissionMediumCount">0</strong><span data-i18n="submission.severity.medium">Medium</span></div>
+              <p data-i18n="submission.findingSummary">Findings are based on the pasted excerpts and manifest. They require independent technical, security, clinical, and regulatory review.</p>
+            </div>
+            <div id="submissionFindings" class="finding-list"></div>
+            <article class="card submission-ack-card"><div class="card-header"><div><p class="section-kicker" data-i18n="submission.ackKicker">READING RECORD · NOT APPROVAL</p><h2 data-i18n="submission.ackTitle">Acknowledge findings you have read</h2></div><span class="tag warning" data-i18n="submission.allFindingsOpen">All findings remain open</span></div><p data-i18n="submission.ackIntro">These optional marks help track your review. They never mean a risk was fixed, a test passed, or a release was approved.</p><div id="submissionAcknowledgements" class="submission-ack-grid"></div></article>
+          </div>
+          <div id="submissionPanel-inventory" class="production-panel" role="tabpanel" data-submission-panel="inventory" aria-labelledby="submissionTab-inventory" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="submission.inventoryKicker">PRESENCE ≠ VERIFICATION</p><h2 data-i18n="submission.inventoryTitle">Submitted file inventory</h2></div><span id="submissionInventoryCount" class="tag neutral"></span></div>
+              <p class="production-section-intro" data-i18n="submission.inventoryIntro">‘Listed’ means a path appeared in the manifest. ‘Excerpt’ means source text was pasted. Neither proves that a complete, buildable, safe file exists. One supplied excerpt is not present in the manifest.</p>
+              <div class="submission-filters"><label class="search-field"><svg class="icon"><use href="#i-search"></use></svg><span class="sr-only" data-i18n="submission.searchLabel">Search submission files</span><input id="submissionSearch" type="search" placeholder="Search path or review note" data-i18n-placeholder="submission.searchPlaceholder"></label><label><span class="sr-only" data-i18n="submission.groupLabel">Filter by group</span><select id="submissionGroupFilter"><option value="all" data-i18n="submission.allGroups">All groups</option><option value="server" data-i18n="submission.groups.server">Server</option><option value="dashboard" data-i18n="submission.groups.dashboard">Dashboard</option><option value="hardware" data-i18n="submission.groups.hardware">Hardware</option><option value="packages" data-i18n="submission.groups.packages">Packages</option><option value="binaries" data-i18n="submission.groups.binaries">Binaries</option><option value="project" data-i18n="submission.groups.project">Project docs</option><option value="unlisted" data-i18n="submission.groups.unlisted">Unlisted excerpt</option></select></label><label><span class="sr-only" data-i18n="submission.presenceLabel">Filter by evidence</span><select id="submissionPresenceFilter"><option value="all" data-i18n="submission.allPresence">All evidence states</option><option value="listed" data-i18n="submission.presence.listed">Listed only</option><option value="excerpt" data-i18n="submission.presence.excerpt">Excerpt supplied</option><option value="notInManifest" data-i18n="submission.notInManifest">Not in manifest</option></select></label></div>
+              <p id="submissionInventoryEmpty" class="empty-state" data-i18n="submission.inventoryEmpty" hidden="">No inventory entries match these filters.</p><div id="submissionInventory" class="submission-inventory"></div>
+            </article>
+          </div>
+          <div id="submissionPanel-claims" class="production-panel" role="tabpanel" data-submission-panel="claims" aria-labelledby="submissionTab-claims" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="submission.claimsKicker">CLAIMS ARE NOT MEASUREMENTS</p><h2 data-i18n="submission.claimsTitle">Readiness and science claim register</h2></div><span class="tag danger" data-i18n="submission.noneValidated">None validated</span></div><p class="production-section-intro" data-i18n="submission.claimsIntro">‘Contradicted’ means the pasted excerpts conflict with the claim or omit stated components. ‘Unsupported’ means no adequate evidence was supplied. ‘Unverified’ means the excerpt alone cannot establish the claim.</p><div id="submissionClaims" class="submission-claims"></div></article>
+          </div>
+          <div id="submissionPanel-excerpts" class="production-panel" role="tabpanel" data-submission-panel="excerpts" aria-labelledby="submissionTab-excerpts" hidden="">
+            <article class="card production-section-card"><div class="card-header"><div><p class="section-kicker" data-i18n="submission.excerptsKicker">TEXT REVIEW · NO EXECUTION</p><h2 data-i18n="submission.excerptsTitle">What the ten excerpts actually show</h2></div><span class="tag warning" data-i18n="submission.uncompiled">Not compiled</span></div><p class="production-section-intro" data-i18n="submission.excerptsIntro">These are concise review notes, not replacement source files. Credentials and executable device commands are intentionally not reproduced. Full-source review and reproducible builds remain necessary.</p><div id="submissionExcerpts" class="submission-excerpts"></div></article>
+          </div>
+          <article class="card production-review-footer"><div class="production-progress-copy"><div><h2 data-i18n="submission.progressTitle">Local reading record</h2><p id="submissionProgressText"></p></div><span id="submissionSaveStatus" class="production-save-status" role="status" aria-live="polite"></span></div><div id="submissionProgressBar" class="production-progress-bar" role="progressbar" aria-label="Findings acknowledged as read" data-i18n-aria-label="submission.progressLabel" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><span id="submissionProgressMeter"></span></div><p class="production-footer-note" data-i18n="submission.progressNote">Marks are saved locally when storage is available. Export includes open findings and unverified inventory states; it is not a certification report.</p><div class="production-actions"><button id="submissionExport" class="button secondary" type="button"><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="submission.export">Export review JSON</span></button><button id="submissionReset" class="button danger" type="button" disabled=""><svg class="icon"><use href="#i-trash"></use></svg><span data-i18n="submission.reset">Reset reading record</span></button></div></article>
+          <article class="card ethics-banner"><svg class="icon"><use href="#i-shield"></use></svg><div><h2 data-i18n="submission.boundaryTitle">Scope and next safe action</h2><p data-i18n="submission.boundaryText">Review is limited to the text pasted in chat on 19 December 2026. The linked repository, binaries, Gerbers, STL files, and snapshot provenance were not retrieved or verified. Keep the submission quarantined; obtain complete source, reproducible builds, threat modeling, independent security and hardware review, and qualified clinical/regulatory assessment before reconsidering any physical work.</p></div></article>
+        </section>
+
+        <section id="view-kernel" class="view" aria-labelledby="kernelTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="kernel.eyebrow">WEBAPP KERNEL · REAL BROWSER SENSORS</p><h1 id="kernelTitle" data-i18n="kernel.title">Sensor kernel pipeline</h1><p class="page-description" data-i18n="kernel.description">Run a windowed feature pipeline on live browser sensors or a virtual bench source. Output is a virtual LED only: no GPIO, no network, no human data is stored.</p></div>
+            <span id="kernelStatus" class="tag neutral"></span>
+          </div>
+          <article class="card kernel-boundary">
+            <div><p class="section-kicker" data-i18n="kernel.boundaryKicker">DEVICE TELEMETRY · NOT A BIOSIGNAL</p><h2 data-i18n="kernel.boundaryTitle">Real browser sensors, virtual output.</h2><p data-i18n="kernel.boundaryText">Microphone, motion, battery, and ambient-light drivers read your device's own sensors after you press start. Those readings are device telemetry, not EEG, EMG, or a medical measurement, and they never leave the page.</p></div>
+            <dl class="interlock-flags"><div><dt>hardware_authorized</dt><dd id="kernelHardwareFlag"></dd></div><div><dt>command_authorized</dt><dd id="kernelCommandFlag"></dd></div><div><dt>release_authorized</dt><dd id="kernelReleaseFlag"></dd></div></dl>
+          </article>
+          <div class="card kernel-driver-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="kernel.driverKicker">WEBAPP-NATIVE DRIVERS</p><h2 data-i18n="kernel.driverTitle">Pick a sensor source</h2></div><span class="tag neutral" data-i18n="kernel.probeKicker">Permission checked at start</span></div>
+            <div id="kernelDriverGrid" class="kernel-driver-grid" role="group" aria-label="Sensor sources" data-i18n-aria-label="kernel.driverGridLabel"></div>
+            <p class="kernel-driver-note"><strong id="kernelDriverName"></strong> · <span id="kernelDriverProbe"></span></p>
+          </div>
+          <article class="card kernel-pipeline">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="kernel.pipelineKicker">ACQUIRE → WINDOW → FEATURE → GATE → OUTPUT</p><h2 data-i18n="kernel.pipelineTitle">Pipeline stages</h2></div><span class="tag neutral" data-i18n="kernel.windowSize">10-sample windows</span></div>
+            <ol class="kernel-stages" aria-label="Pipeline stages" data-i18n-aria-label="kernel.stagesLabel">
+              <li class="kernel-stage" data-kernel-stage="acquire" data-state="idle"><span class="kernel-stage-index">01</span><span class="kernel-stage-name" data-i18n="kernel.stage.acquire">Acquire</span><span class="kernel-stage-state"></span></li>
+              <li class="kernel-stage" data-kernel-stage="window" data-state="idle"><span class="kernel-stage-index">02</span><span class="kernel-stage-name" data-i18n="kernel.stage.window">Window</span><span class="kernel-stage-state"></span></li>
+              <li class="kernel-stage" data-kernel-stage="feature" data-state="idle"><span class="kernel-stage-index">03</span><span class="kernel-stage-name" data-i18n="kernel.stage.feature">Feature</span><span class="kernel-stage-state"></span></li>
+              <li class="kernel-stage" data-kernel-stage="gate" data-state="idle"><span class="kernel-stage-index">04</span><span class="kernel-stage-name" data-i18n="kernel.stage.gate">Quality gate</span><span class="kernel-stage-state"></span></li>
+              <li class="kernel-stage" data-kernel-stage="output" data-state="idle"><span class="kernel-stage-index">05</span><span class="kernel-stage-name" data-i18n="kernel.stage.output">Virtual output</span><span class="kernel-stage-state"></span></li>
+            </ol>
+            <div class="kernel-controls">
+              <label class="kernel-consent"><input id="kernelConsent" type="checkbox"><span data-i18n="kernel.consentLabel">I understand the output is a virtual LED and no hardware, diagnosis, or network is involved.</span></label>
+              <div class="kernel-slider-grid">
+                <label class="kernel-slider"><span data-i18n="kernel.featureThresholdLabel">Feature threshold</span><input id="kernelFeatureThreshold" type="range" min="10" max="90" step="5" value="50"><strong id="kernelFeatureThresholdValue">50</strong></label>
+                <label class="kernel-slider"><span data-i18n="kernel.qualityGateLabel">Quality gate</span><input id="kernelQualityGate" type="range" min="10" max="90" step="5" value="40"><strong id="kernelQualityGateValue">40</strong></label>
+              </div>
+              <div class="kernel-actions">
+                <button id="kernelStart" class="button primary" type="button" disabled=""><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="kernel.start">Start pipeline</span></button>
+                <button id="kernelStop" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-stop"></use></svg><span data-i18n="kernel.stop">Stop &amp; return to neutral</span></button>
+                <button id="kernelResetLatch" class="button ghost" type="button" disabled=""><svg class="icon"><use href="#i-check"></use></svg><span data-i18n="kernel.resetLatch">Clear safety latch</span></button>
+                <button id="kernelExport" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="kernel.export">Export report JSON</span></button>
+              </div>
+              <p id="kernelStartHint" class="kernel-hint"></p>
+              <p class="field-hint" data-i18n="kernel.stabilityNote">Automatic output is debounced: it needs a feature 8 points past the threshold for 2 windows, with at least 6 windows (about 5.4 s) between changes.</p>
+              <p id="kernelLatchNote" class="safety-note kernel-latch-note" hidden=""><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="kernel.latchNote">Three consecutive windows below the quality gate latched a safety stop. Output is neutral. Clear the latch to run again; nothing restarts automatically.</span></p>
+            </div>
+          </article>
+          <div class="metric-grid kernel-metrics">
+            <article class="card metric-card"><div class="metric-label"><span data-i18n="kernel.metric.samples">Samples</span></div><strong id="kernelMetricSamples" class="metric-value">0</strong><small data-i18n="kernel.metric.samplesHint">Individual readings received from the selected driver.</small></article>
+            <article class="card metric-card"><div class="metric-label"><span data-i18n="kernel.metric.windows">Windows</span></div><strong id="kernelMetricWindows" class="metric-value">0</strong><small data-i18n="kernel.metric.windowsHint">Completed 10-sample evaluation windows.</small></article>
+            <article class="card metric-card"><div class="metric-label"><span data-i18n="kernel.metric.quality">Quality</span></div><strong id="kernelMetricQuality" class="metric-value">—</strong><small data-i18n="kernel.metric.qualityHint">Share of valid readings in the last window.</small></article>
+            <article class="card metric-card"><div class="metric-label"><span data-i18n="kernel.metric.feature">Feature</span></div><strong id="kernelMetricFeature" class="metric-value">—</strong><small data-i18n="kernel.metric.featureHint">Mean normalized reading scaled to 0–100.</small></article>
+            <article class="card metric-card"><div class="metric-label"><span data-i18n="kernel.metric.output">Virtual output</span></div><strong id="kernelMetricOutput" class="metric-value">—</strong><small data-i18n="kernel.metric.outputHint">Virtual LED state only. No physical pin is driven.</small></article>
+          </div>
+          <article class="card log-card kernel-log-card"><div class="card-header"><div><p class="section-kicker" data-i18n="kernel.logKicker">KERNEL EVENT STREAM</p><h2 data-i18n="kernel.logTitle">Pipeline log</h2></div><div class="inline-actions"><button id="kernelClearLog" class="icon-button" type="button" aria-label="Clear kernel log" data-i18n-aria-label="kernel.clearLog" disabled=""><svg class="icon"><use href="#i-trash"></use></svg></button></div></div><div id="kernelLog" class="event-log" role="log" aria-live="polite"></div><p id="kernelLogEmpty" class="empty-state" data-i18n="kernel.logEmpty">Start the pipeline to see stage and gate events here.</p></article>
+        </section>
+
+        <section id="view-repos" class="view" aria-labelledby="reposTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="repos.eyebrow">READ-ONLY REPOSITORY INTEGRATION</p><h1 id="reposTitle" data-i18n="repos.title">Repository bridge</h1><p class="page-description" data-i18n="repos.description">Observed facts about your Bio repositories, the telemetry contract read from bio-digital-human, and a signed request built from a real sensor-kernel window. Nothing is cloned, executed, or sent.</p></div>
+            <span id="reposStatus" class="tag neutral"></span>
+          </div>
+          <article class="card kernel-boundary">
+            <div><p class="section-kicker" data-i18n="repos.boundaryKicker">OBSERVED, NOT IMPORTED</p><h2 data-i18n="repos.boundaryTitle">One repository is public; three are not readable.</h2><p data-i18n="repos.boundaryText">Each repository was probed once over HTTPS on the observation date. Only bio-digital-human returned content, so only its contract is reflected below. The other three returned HTTP 404 and are recorded as not visible: private repositories cannot be inspected or integrated without access.</p></div>
+            <dl class="interlock-flags"><div><dt>hardware_authorized</dt><dd data-i18n="repos.false">False</dd></div><div><dt>command_authorized</dt><dd data-i18n="repos.false">False</dd></div><div><dt>release_authorized</dt><dd data-i18n="repos.false">False</dd></div></dl>
+          </article>
+          <div id="repoGrid" class="repo-grid" role="list" aria-label="Linked repositories" data-i18n-aria-label="repos.gridLabel"></div>
+          <div class="repo-contract-grid">
+            <article class="card repo-contract-card">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="repos.contractKicker">TELEMETRY.V1 · READ FROM SOURCE</p><h2 data-i18n="repos.contractTitle">Request contract</h2></div><span class="tag neutral" data-i18n="repos.contractTag">Reference profile</span></div>
+              <dl id="repoContractList" class="repo-facts"></dl>
+              <p class="field-hint" data-i18n="repos.contractNote">Values were transcribed from the repository's protocol and security modules. The signature covers the method, path, timestamp, nonce, and body hash; the seal covers the sorted envelope without evidence_seal.</p>
+            </article>
+            <article class="card repo-contract-card">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="repos.filesKicker">SOURCE FILES READ</p><h2 data-i18n="repos.filesTitle">Where the contract came from</h2></div></div>
+              <ul id="repoFilesList" class="repo-source-list"></ul>
+            </article>
+          </div>
+          <article class="card repo-contract-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="repos.channelKicker">KERNEL WINDOW → TELEMETRY.V1</p><h2 data-i18n="repos.channelTitle">Channel mapping</h2></div><span class="tag warning" data-i18n="repos.simulatedTag">Simulated status</span></div>
+            <ul id="repoChannelList" class="repo-source-list"></ul>
+            <p class="field-hint" data-i18n="repos.channelNote">Every envelope is sent with status SIMULATED. Feature and quality come from the last evaluated sensor-kernel window; output is the virtual LED state as 0 or 1.</p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="repos.composeKicker">COMPOSE · SEAL · SIGN · PREVIEW</p><h2 data-i18n="repos.composeTitle">Build a signed request</h2></div><span id="bridgeWindowTag" class="tag neutral"></span></div>
+            <div class="bridge-form">
+              <label class="bridge-field"><span data-i18n="repos.field.device">Device ID</span><input id="bridgeDeviceId" type="text" value="demo-device-01" maxlength="64" autocomplete="off" spellcheck="false" data-i18n-placeholder="repos.field.devicePlaceholder" placeholder="demo-device-01"></label>
+              <label class="bridge-field"><span data-i18n="repos.field.firmware">Firmware version</span><input id="bridgeFirmware" type="text" value="biobridge-webapp-1.0" maxlength="128" autocomplete="off" spellcheck="false" data-i18n-placeholder="repos.field.firmwarePlaceholder" placeholder="biobridge-webapp-1.0"></label>
+              <label class="bridge-field"><span data-i18n="repos.field.sequence">Sequence</span><input id="bridgeSequence" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+              <label class="bridge-field"><span data-i18n="repos.field.key">Per-device HMAC key</span><input id="bridgeKey" type="password" value="replace-me" maxlength="128" autocomplete="off" spellcheck="false" data-i18n-placeholder="repos.field.keyPlaceholder" placeholder="demo key only"></label>
+            </div>
+            <p class="field-hint" data-i18n="repos.fieldNote">The key stays in this page, is never saved, and is used only to sign the preview below. Replace the demo key with your provisioned device secret before sending anything from your own client.</p>
+            <div class="kernel-actions bridge-actions">
+              <button id="bridgeBuild" class="button primary" type="button"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="repos.build">Build signed request</span></button>
+              <button id="bridgeCopy" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="repos.copy">Copy request</span></button>
+              <button id="bridgeDownload" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="repos.download">Export request JSON</span></button>
+            </div>
+            <p id="bridgeHint" class="kernel-hint"></p>
+            <p id="bridgeEmpty" class="empty-state" data-i18n="repos.empty">Run the sensor kernel for a few seconds, then build a request to see the signed headers and body here.</p>
+            <pre id="bridgePreview" class="code-block bridge-preview" hidden=""></pre>
+            <p id="bridgeMeta" class="field-hint"></p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="repos.selfTestKicker">BROWSER CRYPTO CHECK</p><h2 data-i18n="repos.selfTestTitle">Reference vector self-test</h2></div><button id="bridgeSelfTest" class="button secondary small" type="button"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="repos.selfTestRun">Run self-test</span></button></div>
+            <p data-i18n="repos.selfTestText">The SHA-256, HMAC-SHA256, SHA3-256, and canonical JSON code in this page is checked against a fixed envelope whose seal and signature were computed with Python hashlib and hmac from the reference security module. A pass shows the browser output matches that server implementation for this vector; it does not validate the server itself.</p>
+            <p id="bridgeSelfTestResult" class="bridge-test" role="status" aria-live="polite"></p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="repos.portalKicker">PUBLIC PORTAL · READ ONLY</p><h2 data-i18n="repos.portalTitle">Observed deployment</h2></div><span class="tag neutral" data-i18n="repos.portalTag">Not connected</span></div>
+            <ul id="repoPortalList" class="repo-source-list"></ul>
+            <p class="field-hint" data-i18n="repos.portalNote">The portal and its route manifest were fetched once to confirm they respond. The console does not call it, submit to it, or treat its published figures as measurements.</p>
+          </article>
+        </section>
+
+        <section id="view-deploy" class="view" aria-labelledby="deployTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="deploy.eyebrow">GITHUB · GIT PAGES · PWA</p><h1 id="deployTitle" data-i18n="deploy.title">Deploy</h1><p class="page-description" data-i18n="deploy.description">Sign in with a GitHub token, commit this app's files to the repository, and publish the dashboard to GitHub Pages. The token stays in memory and is never saved.</p></div>
+            <span id="deployAccount" class="tag neutral" data-i18n="deploy.notLoggedIn">Not signed in</span>
+          </div>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="deploy.loginKicker">GITHUB TOKEN</p><h2 data-i18n="deploy.loginTitle">Sign in</h2></div></div>
+            <p data-i18n="deploy.loginText">Create a fine-grained token with Contents: read and write on onegayunicorn/biobridge-simulation-console, and Pages: read and write. The token is used in this tab only and is never written to storage, logs, or the repository.</p>
+            <label class="bridge-field"><span data-i18n="deploy.field.token">Personal access token</span><input id="deployToken" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="deploy.field.tokenPlaceholder" placeholder="github_pat_…"></label>
+            <div class="kernel-actions bridge-actions">
+              <button id="deployLogin" class="button primary" type="button"><svg class="icon"><use href="#i-lock"></use></svg><span data-i18n="deploy.loginButton">Sign in</span></button>
+              <button id="deployClear" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-close"></use></svg><span data-i18n="deploy.clear">Clear token</span></button>
+            </div>
+            <p id="deployLoginStatus" class="deploy-status" role="status" aria-live="polite" hidden=""></p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="deploy.pushKicker">COMMIT · PUSH</p><h2 data-i18n="deploy.pushTitle">Push this app</h2></div></div>
+            <p data-i18n="deploy.pushText">Reads every file in this app, builds a commit against main, and pushes it. Existing files not listed are preserved. The repository is onegayunicorn/biobridge-simulation-console.</p>
+            <div class="kernel-actions bridge-actions">
+              <button id="deployPush" class="button primary" type="button" disabled=""><svg class="icon"><use href="#i-arrow"></use></svg><span data-i18n="deploy.pushButton">Push to repository</span></button>
+            </div>
+            <p id="deployPushStatus" class="deploy-status" role="status" aria-live="polite" hidden=""></p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="deploy.pagesKicker">GIT PAGES</p><h2 data-i18n="deploy.pagesTitle">Publish the dashboard</h2></div></div>
+            <p data-i18n="deploy.pagesText">Enables GitHub Pages from the main branch and publishes the dashboard at the repository's Pages URL. Publishing is a real action: the dashboard becomes publicly reachable at that URL.</p>
+            <div class="kernel-actions bridge-actions">
+              <button id="deployPages" class="button primary" type="button" disabled=""><svg class="icon"><use href="#i-arrow"></use></svg><span data-i18n="deploy.pagesButton">Deploy to GitHub Pages</span></button>
+            </div>
+            <p id="deployPagesStatus" class="deploy-status" role="status" aria-live="polite" hidden=""></p>
+            <p class="field-hint"><span data-i18n="deploy.pagesUrlLabel">Pages URL</span>: <code id="deployPagesUrl"></code></p>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="deploy.pwaKicker">PROGRESSIVE WEB APP</p><h2 data-i18n="deploy.pwaTitle">Installable</h2></div><span id="pwaStatus" class="tag neutral"></span></div>
+            <p data-i18n="deploy.pwaText">The app ships a manifest and a service worker so it can be installed and used offline. Offline support is a progressive enhancement: it caches the app shell, never cross-origin requests, and never a token.</p>
+            <div class="kernel-actions bridge-actions">
+              <button id="pwaInstall" class="button secondary" type="button" hidden=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="deploy.pwaInstall">Install app</span></button>
+            </div>
+          </article>
+          <article class="card repo-bridge-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="deploy.summaryKicker">SUMMARY</p><h2 data-i18n="deploy.summaryTitle">Session summary</h2></div></div>
+            <p id="deployHint" class="kernel-hint"></p>
+            <div class="kernel-actions bridge-actions">
+              <button id="deployCopy" class="button secondary small" type="button" disabled=""><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="deploy.summaryCopy">Copy summary</span></button>
+            </div>
+          </article>
+        </section>
+
+        <section id="view-docs" class="view" aria-labelledby="docsTitle" hidden="">
+          <div class="page-heading"><p class="eyebrow" data-i18n="docs.eyebrow">BUILD WITH CLEAR BOUNDARIES</p><h1 id="docsTitle" data-i18n="docs.title">Documentation</h1><p class="page-description" data-i18n="docs.description">A concise field guide to the simulation console and the reference BioBridge driver model.</p></div>
+          <div class="docs-layout"><nav class="card docs-nav" aria-label="Documentation sections" data-i18n-aria-label="docs.navigationLabel"><button class="active" type="button" data-doc="overview" data-i18n="docs.overviewNav">Overview</button><button type="button" data-doc="quickstart" data-i18n="docs.quickstartNav">Simulation quick start</button><button type="button" data-doc="api" data-i18n="docs.apiNav">Driver API</button><button type="button" data-doc="scaffold" data-i18n="docs.scaffoldNav">Project scaffold</button><button type="button" data-doc="esp32" data-i18n="docs.esp32Nav">ESP32 MQTT node</button><button type="button" data-doc="ethics" data-i18n="docs.ethicsNav">Safety &amp; ethics</button><button type="button" data-doc="contributing" data-i18n="docs.contributingNav">License &amp; contributing</button></nav><article class="card doc-article"><p id="docEyebrow" class="section-kicker"></p><h2 id="docTitle"></h2><div id="docBody" class="doc-body"></div><button id="copyDocumentButton" class="button secondary small doc-copy" type="button"><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="docs.copySection">Copy this section</span></button></article></div>
+        </section>
+        <footer class="app-footer"><span data-i18n="common.footer">BioBridge reference console · Synthetic data only</span><span data-i18n="common.footerBoundary">NO HARDWARE · NO DIAGNOSIS · NO PHYSICAL CONTROL</span></footer>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden=""></div>
+  <dialog id="confirmDialog" class="confirm-dialog"><form method="dialog"><div class="dialog-icon"><svg class="icon"><use href="#i-trash"></use></svg></div><h2 id="confirmTitle"></h2><p id="confirmMessage"></p><div class="dialog-actions"><button id="confirmCancel" class="button secondary" value="cancel" type="submit" data-i18n="common.cancel">Cancel</button><button id="confirmAccept" class="button danger" value="confirm" type="submit"></button></div></form></dialog>
+  
+<script>
+(function() {
+  'use strict';
+
+  // Prevent double-initialization
+  if (window.__miniappPreviewInstrumented) return;
+  window.__miniappPreviewInstrumented = true;
+
+  var MAX_MESSAGE_LENGTH = 2000;
+  var MAX_MESSAGES_PER_ENTRY = 10;
+  var MAX_BUFFER_ENTRIES = 500;
+
+  function generateSessionId() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        var hex = '';
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          if (h.length === 1) h = '0' + h;
+          hex += h;
+        }
+        return hex;
+      }
+    } catch (e) {}
+    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+  }
+
+  var sessionId = generateSessionId();
+  var seq = 0;
+  var buffer = [];
+  // Set when signalReady() fires; null until then. Ships in the backlog
+  // snapshot so the builder can tell a booted app from a dead shell.
+  var readyAt = null;
+
+  // Boot snapshot computed at backlog-request time: visible text volume and
+  // interactive element count are the hardened boot criteria (an app with a
+  // silent console but ~0 text and 0 interactive elements is a broken shell).
+  function computeSnapshot() {
+    try {
+      return {
+        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
+        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
+        readyAt: readyAt
+      };
+    } catch (e) {
+      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
+    }
+  }
+
+  function clampBuffer() {
+    if (buffer.length > MAX_BUFFER_ENTRIES) {
+      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
+    }
+  }
+
+  // Helper to safely stringify and truncate messages
+  function safeStringify(val) {
+    if (val === null) return 'null';
+    if (val === undefined) return 'undefined';
+    if (typeof val === 'string') {
+      return val.length > MAX_MESSAGE_LENGTH
+        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : val;
+    }
+    if (typeof val === 'number' || typeof val === 'boolean') {
+      return String(val);
+    }
+    if (val instanceof Error) {
+      return val.stack || val.message || String(val);
+    }
+    try {
+      var str = JSON.stringify(val, null, 2);
+      return str.length > MAX_MESSAGE_LENGTH
+        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : str;
+    } catch (e) {
+      try {
+        return String(val);
+      } catch (e2) {
+        return '[Unserializable]';
+      }
+    }
+  }
+
+  function postToParent(payload, targetOrigin) {
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage(payload, targetOrigin || '*');
+    } catch (e) {
+      // Silently ignore postMessage errors
+    }
+  }
+
+  function record(level, messages, meta) {
+    seq += 1;
+    var entry = {
+      type: 'miniapp-console',
+      sessionId: sessionId,
+      seq: seq,
+      level: level,
+      messages: messages,
+      ts: Date.now()
+    };
+    if (meta && typeof meta === 'object') {
+      entry.meta = meta;
+    }
+    buffer.push(entry);
+    clampBuffer();
+    postToParent(entry, '*');
+  }
+
+  function recordArgs(level, args, meta) {
+    var messages = [];
+    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
+    for (var i = 0; i < len; i++) {
+      messages.push(safeStringify(args[i]));
+    }
+    if (args.length > MAX_MESSAGES_PER_ENTRY) {
+      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
+    }
+    record(level, messages, meta);
+  }
+
+  // Save original console methods
+  var origLog = console.log;
+  var origWarn = console.warn;
+  var origError = console.error;
+
+  // Override console methods
+  console.log = function() {
+    recordArgs('log', arguments);
+    return origLog.apply(console, arguments);
+  };
+
+  console.warn = function() {
+    recordArgs('warn', arguments);
+    return origWarn.apply(console, arguments);
+  };
+
+  console.error = function() {
+    recordArgs('error', arguments);
+    return origError.apply(console, arguments);
+  };
+
+  function formatResourceTarget(target) {
+    try {
+      if (!target) return null;
+      var tag = (target.tagName || '').toString().toLowerCase();
+      var url = '';
+      if (tag === 'script') url = target.src || '';
+      else if (tag === 'link') url = target.href || '';
+      else if (tag === 'img') url = target.src || '';
+      else if (tag === 'audio' || tag === 'video') url = target.src || '';
+      else url = target.src || target.href || '';
+      return { tag: tag || 'unknown', url: url || '' };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function onCaptureError(event) {
+    try {
+      // Resource load errors: event.target is the element that failed to load.
+      if (event && event.target && event.target !== window) {
+        var info = formatResourceTarget(event.target);
+        if (info) {
+          record(
+            'error',
+            ['Resource failed to load: ' + info.tag + ' ' + info.url],
+            { kind: 'resource-error', tag: info.tag, url: info.url }
+          );
+          return;
+        }
+      }
+
+      // Some browsers also deliver ErrorEvent objects here.
+      if (event && typeof event.message === 'string') {
+        var message = event.message || 'Unknown error';
+        var source = event.filename || '';
+        var line = event.lineno || 0;
+        var col = event.colno || 0;
+        var stack = event.error && event.error.stack ? event.error.stack : '';
+
+        var errorMsg = message;
+        if (source) {
+          errorMsg += ' at ' + source;
+          if (line) {
+            errorMsg += ':' + line;
+            if (col) errorMsg += ':' + col;
+          }
+        }
+        if (stack && errorMsg.indexOf(stack) === -1) {
+          errorMsg += '\n' + stack;
+        }
+
+        record('error', [errorMsg], {
+          kind: 'js-error-event',
+          filename: source,
+          lineno: line,
+          colno: col
+        });
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // Capture resource load errors (and some JS errors) in capture phase.
+  window.addEventListener('error', onCaptureError, true);
+
+  // Capture unhandled promise rejections
+  window.addEventListener('unhandledrejection', function(event) {
+    var reason = event.reason;
+    var message = 'Unhandled Promise Rejection: ';
+
+    if (reason instanceof Error) {
+      message += reason.stack || reason.message || String(reason);
+    } else {
+      message += safeStringify(reason);
+    }
+
+    record('error', [message], { kind: 'unhandledrejection' });
+  });
+
+  // Capture CSP violations when supported (JS-only)
+  try {
+    document.addEventListener('securitypolicyviolation', function(event) {
+      try {
+        var violated = event.violatedDirective || event.effectiveDirective || '';
+        var blocked = event.blockedURI || '';
+        var srcFile = event.sourceFile || '';
+        var line = event.lineNumber || 0;
+        var col = event.columnNumber || 0;
+        var sample = event.sample || '';
+        var msg = 'CSP Violation: ' + violated;
+        if (blocked) msg += ' blocked=' + blocked;
+        if (srcFile) {
+          msg += ' at ' + srcFile;
+          if (line) {
+            msg += ':' + line;
+            if (col) msg += ':' + col;
+          }
+        }
+        if (sample) msg += ' sample=' + sample;
+
+        record('error', [msg], {
+          kind: 'csp-violation',
+          violatedDirective: violated,
+          blockedURI: blocked,
+          sourceFile: srcFile,
+          lineNumber: line,
+          columnNumber: col,
+          disposition: event.disposition || ''
+        });
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Worker / SharedWorker error capture (best-effort)
+  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
+    if (!workerLike || !workerLike.addEventListener) return;
+    try {
+      workerLike.addEventListener('error', function(ev) {
+        try {
+          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
+          var file = ev && ev.filename ? String(ev.filename) : '';
+          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
+          var col = ev && ev.colno ? Number(ev.colno) : 0;
+          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
+
+          var combined = msg;
+          if (file) {
+            combined += ' at ' + file;
+            if (line) {
+              combined += ':' + line;
+              if (col) combined += ':' + col;
+            }
+          }
+          if (stack && combined.indexOf(stack) === -1) {
+            combined += '\n' + stack;
+          }
+
+          record('error', [combined], {
+            kind: 'worker-error',
+            workerKind: workerKind,
+            scriptUrl: scriptUrl || ''
+          });
+        } catch (e) {}
+      });
+
+      workerLike.addEventListener('messageerror', function() {
+        record('error', ['Worker messageerror'], {
+          kind: 'worker-messageerror',
+          workerKind: workerKind,
+          scriptUrl: scriptUrl || ''
+        });
+      });
+    } catch (e) {}
+  }
+
+  var patchedWorkers = { worker: false, sharedworker: false };
+
+  function patchWorkerConstructor(name) {
+    try {
+      if (name === 'Worker' && patchedWorkers.worker) return;
+      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
+
+      var Original = window[name];
+      if (typeof Original !== 'function') return;
+
+      function Patched(scriptURL, options) {
+        var instance = new Original(scriptURL, options);
+        try {
+          if (name === 'SharedWorker') {
+            attachWorkerListeners(instance, scriptURL, 'sharedworker');
+            if (instance.port) {
+              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
+            }
+          } else {
+            attachWorkerListeners(instance, scriptURL, 'worker');
+          }
+        } catch (e) {}
+        return instance;
+      }
+
+      Patched.prototype = Original.prototype;
+      try {
+        Object.setPrototypeOf(Patched, Original);
+      } catch (e) {}
+
+      window[name] = Patched;
+
+      if (name === 'Worker') patchedWorkers.worker = true;
+      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
+    } catch (e) {}
+  }
+
+  patchWorkerConstructor('Worker');
+  patchWorkerConstructor('SharedWorker');
+
+  // Handle screenshot requests from parent
+  var html2canvasPromise = null;
+
+  function ensureHtml2Canvas() {
+    if (typeof html2canvas === 'function') {
+      return Promise.resolve(html2canvas);
+    }
+    if (html2canvasPromise) return html2canvasPromise;
+
+    html2canvasPromise = new Promise(function(resolve, reject) {
+      try {
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.async = true;
+        script.onload = function() {
+          if (typeof html2canvas === 'function') {
+            resolve(html2canvas);
+          } else {
+            reject(new Error('html2canvas loaded but not available'));
+          }
+        };
+        script.onerror = function() {
+          reject(new Error('Failed to load html2canvas'));
+        };
+        (document.head || document.documentElement || document.body).appendChild(script);
+      } catch (e) {
+        reject(e);
+      }
+    });
+
+    return html2canvasPromise;
+  }
+
+  window.addEventListener('message', function(event) {
+    // Only respond to parent window
+    if (event.source !== window.parent) return;
+
+    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
+      try {
+        postToParent({
+          type: 'miniapp-console-backlog',
+          sessionId: sessionId,
+          lastSeq: seq,
+          entries: buffer.slice(0),
+          snapshot: computeSnapshot(),
+          ts: Date.now()
+        }, event.origin || '*');
+      } catch (e) {}
+      return;
+    }
+
+    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
+
+    // Check if html2canvas is available
+    // Capture screenshot
+    ensureHtml2Canvas()
+      .then(function() {
+        return html2canvas(document.body, {
+          useCORS: true,
+          allowTaint: true,
+          scale: window.devicePixelRatio || 1,
+          logging: false,
+          backgroundColor: null
+        });
+      })
+      .then(function(canvas) {
+        var dataUrl = canvas.toDataURL('image/png');
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot',
+            imageDataUrl: dataUrl,
+            ts: Date.now()
+          }, event.origin || '*');
+        } catch (e) {
+          try {
+            event.source.postMessage({
+              type: 'miniapp-screenshot-error',
+              error: 'Failed to send screenshot: ' + String(e)
+            }, event.origin || '*');
+          } catch (e2) {}
+        }
+      })
+      .catch(function(err) {
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot-error',
+            error: String(err)
+          }, event.origin || '*');
+        } catch (e) {}
+      });
+  });
+
+  // Signal that the preview is ready
+  function signalReady() {
+    try {
+      readyAt = Math.round(performance.now());
+    } catch (e) {}
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage({
+        type: 'miniapp-preview-ready',
+        sessionId: sessionId,
+        ts: Date.now()
+      }, '*');
+    } catch (e) {}
+  }
+
+  // Signal ready on DOMContentLoaded or immediately if already loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', signalReady);
+  } else {
+    // DOM already loaded, signal ready after a small delay to ensure scripts have run
+    setTimeout(signalReady, 100);
+  }
+})();
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
+
+
+</body></html>

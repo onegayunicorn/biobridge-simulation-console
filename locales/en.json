@@ -1,0 +1,1098 @@
+{
+  "common": {
+    "skip": "Skip to content",
+    "home": "BioBridge home",
+    "primaryNavigation": "Primary navigation",
+    "console": "Simulation console",
+    "simulationOnly": "Simulation only",
+    "localSession": "Local session",
+    "privacyTitle": "Private by default",
+    "privacyText": "No network requests or raw signal storage. Device sensors are read only when you start the kernel pipeline.",
+    "footer": "BioBridge reference console · Synthetic data only",
+    "footerBoundary": "NO HARDWARE · NO DIAGNOSIS · NO PHYSICAL CONTROL",
+    "cancel": "Cancel",
+    "initError": "The console could not initialize. Reload the page and try again."
+  },
+  "nav": {
+    "architecture": "Architecture",
+    "lab": "Signal lab",
+    "drivers": "Driver catalog",
+    "protocol": "Protocol lab",
+    "kernel": "Sensor kernel",
+    "repos": "Repo bridge",
+    "deploy": "Deploy",
+    "governance": "Safety & consent",
+    "production": "Production review",
+    "interlocks": "SG1–SG5 validator",
+    "submission": "Submission review",
+    "docs": "Documentation"
+  },
+  "interlocks": {
+    "eyebrow": "SYNTHETIC INPUTS · FAIL-CLOSED REFERENCE",
+    "title": "SG1–SG5 validation sweep",
+    "description": "Run deterministic software checks for command authorization, fixed hardware locks, invalid telemetry, timeout/link loss, and evidence provenance.",
+    "softwareOnly": "Software checks only",
+    "boundaryKicker": "FIXED SIMULATION BOUNDARY",
+    "boundaryTitle": "Disarmed by default. No physical path.",
+    "boundaryText": "The runner uses synthetic frames and an in-memory virtual output. It never accesses GPIO, sensors, a network, or an MQTT broker. Passing does not satisfy R1–R5 or G1–G5 and does not authorize hardware, human testing, or production.",
+    "false": "False", "defaultFalse": "Default false", "gateGridLabel": "Software interlock gates",
+    "gateDescriptions": {
+      "SG1": "Command authorization: default deny, explicit synthetic intent, allowlisted commands, and STOP to neutral.",
+      "SG2": "Hardware authorization: fixed false; simulation arming cannot enable hardware or release.",
+      "SG3": "Invalid-signal fail-closed: reject bad hex, sync, length, channels, payload, CRC, or missing telemetry.",
+      "SG4": "Timeout and link loss: disarm and neutralize; valid recovery never automatically re-arms.",
+      "SG5": "Evidence provenance: simulation labels, SHA-256 hash links, and tamper detection."
+    },
+    "notRun": "Not run", "pending": "Pending", "softwarePass": "Software pass", "failed": "Failed",
+    "runnerKicker": "DETERMINISTIC TEST SWEEP", "runnerTitle": "Run the local reference checks", "simulated": "Simulated",
+    "runnerIntro": "Each case starts from a fresh disarmed controller. Expected fault paths must clear command authorization and return virtual output to zero. Recovery never re-arms automatically.",
+    "run": "Run SG1–SG5 sweep", "running": "Running…", "export": "Export report JSON",
+    "ready": "Ready. No checks have run yet.", "runningStatus": "Running synthetic cases locally…",
+    "passedStatus": "{passed}/{total} reference checks passed. Hardware and release remain false; this is not physical validation.",
+    "failedStatus": "{passed}/{total} reference checks passed. Review every failure; hardware and release remain false.",
+    "runPassed": "Software sweep complete. No failed checks; this is not physical validation.", "runFailed": "Software sweep found {count} failed checks.",
+    "runError": "The local sweep could not complete. No hardware or release state changed.",
+    "passedLabel": "Passed", "failedLabel": "Failed", "totalLabel": "Reference cases",
+    "progress": "{passed} of {total} expected checks passed", "progressLabel": "Passed reference checks",
+    "resultsKicker": "CASE-LEVEL RESULTS", "resultsTitle": "Expected denial and neutral output",
+    "empty": "Run the sweep to see each synthetic input and its observed result.",
+    "pass": "PASS", "fail": "FAIL", "output": "virtual output", "conditionChecked": "Condition checked",
+    "observed": {
+      "commandDenied": "Command denied while disarmed; virtual output returned to zero.",
+      "intentRequired": "Arming denied without explicit synthetic intent confirmation.",
+      "hardwareDenied": "Hardware command rejected; hardware authorization remains false.",
+      "overrideDenied": "Authorization override rejected; hardware and release remain false.",
+      "badSync": "Invalid sync marker rejected; output neutralized.",
+      "badLength": "Inconsistent frame length rejected; output neutralized.",
+      "badSpec": "Out-of-spec packet rejected; output neutralized.",
+      "badCrc": "CRC-16 mismatch rejected; output neutralized.",
+      "badHex": "Invalid hexadecimal telemetry rejected; output neutralized.",
+      "linkLost": "Link loss detected; command authorization cleared and output neutralized.",
+      "timeout": "Telemetry timeout detected; output neutralized.",
+      "missingTelemetry": "Missing telemetry rejected; output neutralized.",
+      "evidenceMismatch": "Evidence hash mismatch detected; output neutralized.",
+      "disarmed": "Controller is disarmed; valid recovery did not automatically re-arm.",
+      "armed": "Synthetic session armed; hardware remains false.",
+      "ok": "Expected synthetic condition accepted.",
+      "rejected": "Request rejected by the software safety gate."
+    },
+    "exception": "Test exception: {message}", "noReport": "Run the sweep before exporting a report.",
+    "exportBoundary": "Browser reference results only. These are not Python execution results, physical validation, independent review, or production authorization.",
+    "sourceKicker": "STANDALONE PYTHON · STANDARD LIBRARY", "sourceTitle": "Download validate_sg_interlocks.py",
+    "sourceIntro": "The standalone script contains 19 deterministic cases, including an authorization-override test, and can optionally write its own local JSON report. It has no third-party dependencies and no hardware or network APIs.",
+    "copySource": "Copy Python source", "downloadSource": "Download Python script",
+    "sourceCopied": "Python validator copied.", "sourceCopyError": "The Python source could not be copied.",
+    "sourceCommand": "Run locally with: python validate_sg_interlocks.py --json sg-report.json",
+    "provenanceTitle": "Hashes provide tamper evidence, not certification",
+    "provenanceText": "The evidence chain labels every record SIMULATED DATA — NOT A PHYSICAL MEASUREMENT. A valid hash chain shows internal consistency only. Independent R1–R5 review, measured G1–G5 evidence, qualified oversight, and applicable approvals remain required before any physical work.",
+    "cases": {
+      "sg1Default": "Default command denial", "sg1Unconfirmed": "Unconfirmed arm denial",
+      "sg1Virtual": "Confirmed synthetic virtual command", "sg1Stop": "STOP returns to neutral",
+      "sg2Hardware": "Hardware command denial", "sg2Override": "Authorization override denial", "sg2Locks": "Simulation arm preserves hardware and release locks",
+      "sg3Crc": "CRC corruption", "sg3Sync": "Invalid sync marker", "sg3Truncated": "Truncated frame",
+      "sg3Channels": "Invalid channel count", "sg3Payload": "Invalid payload length", "sg3Missing": "Missing telemetry",
+      "sg4Timeout": "Telemetry timeout", "sg4Loss": "Link loss", "sg4Recovery": "Recovery requires explicit re-arming",
+      "sg5Labels": "Simulation provenance labels", "sg5Chain": "Hash-chain verification", "sg5Tamper": "Evidence tamper detection"
+    }
+  },
+  "architecture": {
+    "eyebrow": "OPEN-SOURCE BCI FRAMEWORK",
+    "title": "From signal to action. Safely.",
+    "titleLine1": "From signal to action.",
+    "titleLine2": "Safely.",
+    "description": "Explore a modular, event-driven architecture for non-invasive biosignals—without connecting to hardware.",
+    "openLab": "Open signal lab",
+    "safetyModel": "Read safety model",
+    "coreKicker": "EVENT-DRIVEN CORE",
+    "coreTitle": "One bus. Clear boundaries.",
+    "referenceModel": "Reference model",
+    "producers": "PRODUCERS",
+    "orchestration": "ORCHESTRATION",
+    "consumers": "CONSUMERS",
+    "sensors": "Sensors layer",
+    "sensorTypes": "EEG · EMG · Heart rate",
+    "manager": "Manager",
+    "managerSub": "Loads drivers · routes events",
+    "scheduler": "Scheduler",
+    "schedulerSub": "Async tasks",
+    "eventBus": "Event bus",
+    "eventBusSub": "Queues & topics",
+    "security": "Security & consent",
+    "securitySub": "Fail-closed guardrails",
+    "devices": "Devices layer",
+    "deviceTypes": "BLE · Serial · GPIO · VR",
+    "logger": "Structured logger",
+    "loggerSub": "Rotating files · JSON output · redaction",
+    "crossCutting": "Cross-cutting",
+    "hint": "Select any module to inspect its contract.",
+    "principleOneTitle": "Non-invasive by design",
+    "principleOneText": "Commercial EEG, EMG, and heart-rate sensors only. No implants or medical claims.",
+    "principleTwoTitle": "Extensible at the edges",
+    "principleTwoText": "Small driver contracts keep the core independent from any single vendor.",
+    "principleThreeTitle": "Safety before output",
+    "principleThreeText": "Consent gates startup; poor signal quality returns every output to neutral."
+  },
+  "module": {
+    "sensors": {
+      "eyebrow": "INPUT BOUNDARY", "title": "Sensors layer",
+      "description": "A common asynchronous interface lets the core consume EEG, EMG, and heart-rate packets without knowing the vendor.",
+      "point1": "Connect only after explicit user approval", "point2": "Validate packet shape, timestamps, and sample rate", "point3": "Close cleanly and release hardware on every stop",
+      "tag": "BASE SENSOR API", "footer": "src/sensors/base_sensor.py"
+    },
+    "manager": {
+      "eyebrow": "CENTRAL ORCHESTRATOR", "title": "BioBridge Manager",
+      "description": "Reads configuration, loads approved drivers, and coordinates the signal-to-event-to-device lifecycle.",
+      "point1": "Loads only explicitly enabled drivers", "point2": "Routes packets through the event bus", "point3": "Returns all outputs to neutral when stopping",
+      "tag": "ASYNC CORE", "footer": "src/core/manager.py"
+    },
+    "scheduler": {
+      "eyebrow": "PERIODIC TASKS", "title": "Async Scheduler",
+      "description": "Runs bounded background jobs independently from high-rate signal acquisition.",
+      "point1": "Schedules signal-quality checks", "point2": "Supports watchdog and cleanup tasks", "point3": "Cancels pending work during shutdown",
+      "tag": "ASYNC LOOP", "footer": "src/core/scheduler.py"
+    },
+    "eventbus": {
+      "eyebrow": "DECOUPLED MESSAGING", "title": "Event Bus",
+      "description": "Connects producers and consumers through typed topics and bounded queues rather than direct dependencies.",
+      "point1": "Separates sensors from output devices", "point2": "Drops or queues overflow with explicit policy", "point3": "Carries metadata, never raw secrets",
+      "tag": "PUB / SUB", "footer": "src/core/event_bus.py"
+    },
+    "security": {
+      "eyebrow": "GUARDRAIL LAYER", "title": "Security & Consent",
+      "description": "Consent is a startup prerequisite. Safety state is fail-closed and independent from feature processing.",
+      "point1": "Records revocable, versioned consent", "point2": "Encrypts any persisted consent record", "point3": "Stops output after sustained poor quality",
+      "tag": "FAIL CLOSED", "footer": "src/core/security.py"
+    },
+    "devices": {
+      "eyebrow": "OUTPUT BOUNDARY", "title": "Devices layer",
+      "description": "Output drivers expose narrow commands and a neutral state so the core never constructs arbitrary hardware instructions.",
+      "point1": "Allowlists commands and payload sizes", "point2": "Confirms writes with structured responses", "point3": "Provides a safe disconnect and neutral state",
+      "tag": "BASE DEVICE API", "footer": "src/devices/base_device.py"
+    },
+    "logger": {
+      "eyebrow": "OBSERVABILITY", "title": "Structured Logger",
+      "description": "Human-readable console messages and machine-readable files share one consistent event schema.",
+      "point1": "JSON output with UTC timestamps", "point2": "Rotating files with bounded retention", "point3": "Redacts identifiers and sensitive payloads",
+      "tag": "JSON + ROTATION", "footer": "src/core/logger.py"
+    }
+  },
+  "lab": {
+    "eyebrow": "DETERMINISTIC-ISH, DELIBERATELY SYNTHETIC",
+    "title": "Synthetic signal lab",
+    "description": "Generate a waveform, extract a simple feature, and route it to a virtual LED. Nothing leaves this tab.",
+    "notMeasurement": "Not a physical measurement",
+    "eeg": "EEG · Alpha band", "emg": "EMG · Gesture burst",
+    "sourceGroup": "Signal source", "canvasLabel": "Synthetic signal waveform",
+    "eegKicker": "SYNTHETIC CHANNEL · CH 01", "emgKicker": "SYNTHETIC CHANNEL · ARM 01",
+    "eegChannel": "Raw EEG waveform", "emgChannel": "Raw EMG waveform",
+    "microvolts": "simulated µV", "arbitraryUnit": "arbitrary units",
+    "eegLegend": "Mixed 4 / 10 / 22 Hz components", "emgLegend": "Modeled gesture envelope + noise",
+    "chartMeta": "250 Hz · 1 s window · synthetic",
+    "chartEmptyTitle": "Your waveform starts here",
+    "chartEmptyText": "Choose a scenario, acknowledge consent, then start the local simulation.",
+    "chartEmptyAction": "Configure & start",
+    "signalQuality": "Signal quality", "qualityHint": "Safety stop below 40% for 3 windows",
+    "modelled": "Modelled", "alphaPower": "Alpha feature", "emgIntensity": "EMG intensity",
+    "alphaHint": "8–12 Hz modeled power · threshold {threshold}", "emgHint": "Window RMS feature · threshold {threshold}",
+    "packets": "Processed windows", "packetHint": "One feature event per window",
+    "virtualOutput": "VIRTUAL OUTPUT", "outputTitle": "Arduino LED · BLE characteristic",
+    "outputDescription": "A simulated single-byte write: 0x01 for on, 0x00 for off.",
+    "pingDevice": "Ping device", "neutralDefault": "Neutral by default",
+    "turnOn": "Turn LED on", "turnOff": "Turn LED off",
+    "configuration": "RUN CONFIGURATION", "controlTitle": "Set the boundaries",
+    "scenario": "Signal scenario", "outputMode": "Output mode", "threshold": "Feature threshold",
+    "stable": "Stable · clean synthetic signal", "noisy": "Noisy · elevated artifacts", "dropout": "Dropout · trigger safety stop",
+    "automatic": "Automatic · feature threshold", "manual": "Manual · virtual LED only", "disabled": "Disabled · observe only",
+    "stabilityNote": "Automatic output is debounced: it needs a feature 8 points past the threshold for 2 windows, with at least 4.8 s between changes, so the virtual LED cannot chatter.",
+    "consentTitle": "I understand this is a simulation",
+    "consentText": "No human subject, hardware, diagnosis, or physical control is involved.",
+    "start": "Start simulation", "stop": "Stop & return to neutral",
+    "localNote": "Run summaries stay in this browser. Raw waveform windows are never saved.",
+    "consentRequired": "Please acknowledge the simulation consent before starting.",
+    "eventStream": "EVENT STREAM", "logTitle": "Structured session log",
+    "exportLog": "Export log", "clearLog": "Clear log",
+    "logEmpty": "Run the simulator to see timestamped events here.",
+    "localHistory": "LOCAL HISTORY", "historyTitle": "Run summaries", "clearHistory": "Clear",
+    "historyEmpty": "No run summaries saved.",
+    "safetyStopped": "Safety stop: output returned to neutral. Review the event log.",
+    "runSaved": "Simulation stopped. Its summary was saved locally.",
+    "runContinues": "The simulation continues in the background. Return to the Signal lab to stop it.",
+    "logExportEmpty": "There are no events to export yet.",
+    "logExported": "Session log exported as JSON.", "logExportError": "The log could not be exported. Try again.",
+    "historyCleared": "All run summaries were cleared.",
+    "outputDisabledWarning": "Output is disabled. This run is for observation only.",
+    "configureThenStart": "Review the consent checkbox and configuration, then select Start simulation.",
+    "dropoutReady": "Dropout is selected. Start the simulation to observe the safety stop."
+  },
+  "recovery": {
+    "kicker": "RECOVERY WINDOW REVIEW",
+    "title": "Test the three-clean-window lockout release",
+    "description": "After a dropout safety stop, evaluate six scripted synthetic quality/feature pairs. A poor window resets the consecutive-clean count; the latch releases on the sixth window.",
+    "run": "Run recovery review", "runningButton": "Reviewing…", "runAgain": "Run again", "completeButton": "Review complete", "cancel": "Cancel review",
+    "export": "Export evidence", "false": "FALSE", "progressLabel": "Consecutive clean recovery windows", "resultsLabel": "Recovery window results",
+    "waiting": "WAITING", "readyTag": "READY", "runningTag": "REVIEWING", "passedTag": "SOFTWARE PASS", "failedTag": "CHECK FAILED",
+    "idleTitle": "Complete a dropout safety stop first.", "idleDetail": "The review stays unavailable until the simulator records a safety stop in this session.",
+    "idleEmpty": "No safety-stop trigger has been recorded. Run the dropout scenario to enable this review.",
+    "readyTitle": "Safety-stop event captured; output is neutral.", "readyDetail": "Run the scripted review to test interruption and three consecutive clean windows. No signal run will start.",
+    "readyEmpty": "The review will replay 92, 88, 24, 91, 90, and 93% synthetic quality. The 24% window resets the count.",
+    "checkingTitle": "Evaluating synthetic recovery windows", "runningDetail": "Output remains at 0x00. Feature events and authorization remain suppressed.",
+    "cleanDetail": "Window {window}: {quality}% quality; {count} consecutive clean window(s).", "poorDetail": "Window {window}: {quality}% quality; consecutive-clean count reset to zero.",
+    "passedTitle": "Three consecutive clean windows accepted.", "passedDetail": "The review latch cleared. The simulator remains stopped and disarmed; start a new run explicitly if needed.",
+    "failedTitle": "Recovery conditions were not met.", "failedDetail": "The review latch remains closed and output remains neutral. Review the exported evidence.",
+    "count": "{count} / {total} consecutive clean", "window": "Window {number}", "clean": "Clean", "poor": "Poor · reset",
+    "windowMetrics": "Quality {quality}% · feature {feature} · consecutive clean {count}",
+    "windowHeld": "Clean window counted; review latch remains closed. Output 0x00; no feature event.",
+    "windowReset": "Poor window reset the count. Output 0x00; no feature event.",
+    "windowCleared": "Third consecutive clean window cleared only this review latch. Output 0x00; no automatic restart.",
+    "footnote": "Scripted qualities: 92, 88, 24, 91, 90, 93. Scripted features: 42, 38, 12, 44, 41, 46—all below threshold 50. No output is published. Clearing this review latch never starts a run or authorizes hardware.",
+    "passedToast": "Software recovery review passed. Output remains neutral; no automatic restart.", "failedToast": "Recovery review did not meet all conditions. Output remains neutral.",
+    "stoppedToast": "Recovery review stopped. Output remains neutral.", "busyError": "Stop the recovery review before starting a signal run.",
+    "noReport": "Complete a recovery review before exporting evidence.", "exported": "Recovery evidence exported as JSON.", "exportError": "Recovery evidence could not be exported. Try again.",
+    "exportNote": "Software-only scripted review. This is not physical validation, safety certification, or release approval."
+  },
+  "source": { "eeg": "EEG", "emg": "EMG" },
+  "scenario": { "stable": "Stable", "noisy": "Noisy", "dropout": "Dropout" },
+  "scenarioHint": {
+    "stable": "High modeled quality with periodic alpha variation.",
+    "noisy": "More artifacts and variable quality; output remains active.",
+    "dropout": "Quality stays below 40% and stops the run after 3 windows."
+  },
+  "mode": { "automatic": "Automatic", "manual": "Manual", "disabled": "Disabled" },
+  "origin": { "automatic": "automatic", "manual": "manual" },
+  "state": { "on": "LED ON · 0x01", "off": "LED OFF · 0x00", "idle": "Idle" },
+  "quality": { "idle": "Idle", "good": "Good", "warning": "Check", "poor": "Poor" },
+  "run": {
+    "idle": "Ready when you are", "ready": "Consent acknowledged",
+    "running": "Simulation running", "stopped": "Run stopped", "safety": "Safety stop active",
+    "idleDetail": "Acknowledge consent to enable start.", "readyDetail": "Configuration is ready for a local run.",
+    "runningDetail": "{source} · {scenario} scenario", "stoppedDetail": "Output is neutral. Start again when ready.",
+    "recovery": "Recovery review running", "recoveryDetail": "Scripted windows only · output neutral · no automatic restart",
+    "safetyDetail": "Output disabled. A recovery review is available below, or explicitly start a new run."
+  },
+  "logLevel": { "system": "System", "data": "Data", "device": "Device", "warning": "Warning", "safety": "Safety" },
+  "log": {
+    "runStarted": "Run started · {source} source", "runStopped": "Run stopped by user · output neutral",
+    "sourceChanged": "Signal source changed · {source}", "outputBlocked": "Output blocked while modeled quality is below 40%",
+    "runSafetyStopped": "Safety stop confirmed · output neutral",
+    "featurePublished": "Feature event published · value {value}",
+    "qualityWarning": "Low modeled quality ({quality}%) · output held",
+    "safetyStop": "Three poor windows detected · initiating safety stop",
+    "scenarioChanged": "Scenario changed · {scenario}", "modeChanged": "Output mode changed · {mode}",
+    "ledOn": "Virtual write 0x01 · LED on · {origin}", "ledOff": "Virtual write 0x00 · LED off · {origin}",
+    "manualModeRequired": "Manual output is only available in manual mode",
+    "outputHeld": "Output held · feature {feature} near threshold {threshold} · waiting for a stable reading",
+    "devicePing": "Virtual device acknowledged · LED {state}",
+    "recoveryStarted": "Recovery review started · output held at 0x00",
+    "recoveryClean": "Clean window {window} · {quality}% quality · {count}/3 consecutive",
+    "recoveryReset": "Window {window} below 40% ({quality}%) · consecutive-clean count reset",
+    "recoveryCleared": "Window {window} completed three consecutive clean windows · review latch cleared",
+    "recoveryPassed": "Recovery software review passed · output neutral · no automatic re-arm",
+    "recoveryFailed": "Recovery review failed · review latch held · output neutral",
+    "recoveryStopped": "Recovery review stopped by user · output neutral"
+  },
+  "history": {
+    "example": "example", "windows": "{count} windows", "quality": "Avg quality {value}%",
+    "safetyStop": "Safety stop", "userStop": "Stopped by user"
+  },
+  "storage": {
+    "unavailable": "Local saving is unavailable. You can still simulate, but history may not persist.",
+    "invalidHistory": "Saved run history was unreadable. It has been reset for this session.",
+    "invalidPreferences": "Saved preferences were unreadable. Default settings were restored."
+  },
+  "export": { "disclaimer": "Synthetic simulation events only. Not a physical measurement or medical record." },
+  "confirm": {
+    "clearHistoryTitle": "Clear run history?", "clearHistoryMessage": "This removes every saved run summary from this miniapp. Session logs are not affected.",
+    "clearHistoryAction": "Clear history",
+    "deleteDataTitle": "Delete all local data?", "deleteDataMessage": "This stops any active run and deletes run summaries, saved preferences, production review marks, and submission reading acknowledgements. This cannot be undone.",
+    "deleteDataAction": "Delete local data"
+  },
+  "drivers": {
+    "eyebrow": "PLUGGABLE BY CONTRACT", "title": "Driver catalog",
+    "description": "Inspect reference interfaces for sensors, output devices, and signal-quality utilities. Hardware adapters are documentation only in this console.",
+    "searchLabel": "Search drivers", "searchPlaceholder": "Search drivers",
+    "filterLabel": "Filter drivers", "all": "All modules", "sensors": "Sensors", "devices": "Devices", "core": "Core & utilities",
+    "count": "{count} of {total}", "empty": "No drivers match your search.",
+    "contract": "Interface contract", "copyInterface": "Copy interface",
+    "copied": "Interface copied to clipboard.", "copyError": "Copy failed. Select the code and copy it manually."
+  },
+  "category": { "sensor": "Sensor", "device": "Device", "core": "Core" },
+  "driver": {
+    "baseSensor": {
+      "summary": "Abstract asynchronous lifecycle for every input driver: connect, read one packet, and close.",
+      "safety": "Drivers must validate input, handle cancellation, and release resources in a finally block."
+    },
+    "openbci": {
+      "summary": "Reference OpenBCI UDP/serial adapter with packet framing and eight-channel normalization.",
+      "safety": "Real packet parsing must verify sync bytes, length, sequence numbers, and checksums before use."
+    },
+    "muse": {
+      "summary": "Reference Muse Bluetooth adapter concept for normalized EEG channels and connection metadata.",
+      "safety": "Vendor SDK terms, pairing approval, and platform Bluetooth permissions apply to real implementations."
+    },
+    "myo": {
+      "summary": "Reference EMG armband adapter for timestamped multichannel muscle-activity packets.",
+      "safety": "Gesture classifications are experimental and must never be treated as verified user intent."
+    },
+    "polar": {
+      "summary": "Reference heart-rate sensor contract with sample timestamps and connection-quality metadata.",
+      "safety": "Heart-rate values are not diagnostic and require appropriate device and research approvals."
+    },
+    "ble": {
+      "summary": "Generic Bluetooth Low Energy wrapper concept for bounded reads and writes to known characteristics.",
+      "safety": "Real writes require explicit pairing, allowlisted UUIDs, payload limits, and disconnect handling."
+    },
+    "arduino": {
+      "summary": "High-level virtual LED command mapping a boolean to a single-byte BLE payload.",
+      "safety": "This console only displays the command. It never opens Bluetooth or controls a physical LED."
+    },
+    "vr": {
+      "summary": "Stub contract for bounded AR/VR commands with an explicit neutral display state.",
+      "safety": "No immersive output should be driven by unvalidated biosignals or inferred mental states."
+    },
+    "processing": {
+      "summary": "DSP reference utilities for filtering, spectral features, and bounded feature vectors.",
+      "safety": "Filter settings and features must be validated for the target signal; outputs are not diagnoses."
+    },
+    "quality": {
+      "summary": "Signal-quality heuristics for range, flatlines, artifacts, and signal-to-noise estimates.",
+      "safety": "Quality flags support engineering decisions only; they do not establish physical safety."
+    }
+  },
+  "protocol": {
+    "eyebrow": "SEMANTIC · SPATIAL · BINARY",
+    "title": "Protocol workbench",
+    "description": "Build a synthetic token, shape a four-channel I/Q pattern, and inspect a CRC-16 frame. No radio transmission occurs.",
+    "stepOne": "01 · SEMANTIC TOKEN", "stepTwo": "02 · SPATIAL I/Q MODEL", "stepThree": "03 · BINARY FRAME",
+    "controlsTitle": "Define the reference", "tokenLabel": "Token", "confidence": "Modeled confidence",
+    "direction": "Source direction", "intensity": "Pattern intensity", "compile": "Compile frame", "reset": "Reset",
+    "modelNote": "Illustrative 2.45 GHz model with four antennas at λ/2 spacing. This is not an RF design or transmission.",
+    "constellationKicker": "ILLUSTRATIVE CONSTELLATION", "constellationTitle": "Four modeled channels",
+    "canvasLabel": "Four-channel synthetic I/Q constellation", "phaseValue": "Phase {value}°",
+    "frameTitle": "Compile, then inspect", "frameHint": "Compile to freeze the current values into a local reference frame.",
+    "decode": "Decode & verify", "corruptFrame": "Test corruption", "restoreFrame": "Restore frame",
+    "copy": "Copy hex", "export": "Export JSON", "noFrame": "No frame compiled yet.",
+    "waiting": "Waiting", "compiledLabel": "Compiled", "corrupted": "Modified for test", "notAvailable": "Not available",
+    "frameMetaEmpty": "Frame layout: AA55 sync · type · antenna count · payload length · payload · CRC-16.",
+    "frameMeta": "Type {type} · {antennas} antennas · {payload} payload bytes · CRC 0x{crc}",
+    "decodedToken": "Token", "decodedConfidence": "Confidence", "decodeValid": "Valid frame", "decodeInvalid": "Rejected frame",
+    "crcComparison": "Received CRC {received} · calculated {calculated}",
+    "thresholdMet": "Meets modeled threshold {value}%", "thresholdNotMet": "Below modeled threshold {value}%",
+    "selfTestPass": "CRC self-test passed", "selfTestFail": "CRC self-test failed",
+    "compiled": "Reference frame compiled locally. Decode it to verify the checksum.",
+    "copied": "Frame hex copied.", "copyError": "Copy failed. Select the hex and copy it manually.",
+    "exported": "Protocol reference exported as JSON.", "exportError": "The protocol reference could not be exported.",
+    "exportDisclaimer": "Synthetic protocol reference only. Not a biological measurement, RF validation, or device command.",
+    "boundaryTitle": "A software reference, not a biological interface",
+    "boundaryText": "Tokens and I/Q values here are deterministic teaching examples. They do not decode gestures, measure people, validate RF hardware, or authorize commands.",
+    "token": {
+      "ready": "CMD_READY", "ack": "CMD_ACK", "wave": "GESTURE_WAVE", "push": "GESTURE_PUSH",
+      "waveHand": "GESTURE_WAVE_HAND", "reach": "GESTURE_REACH", "calm": "STATE_CALM", "attentive": "STATE_ATTENTIVE"
+    },
+    "tokenDescription": {
+      "ready": "System listening — reference only", "ack": "Message acknowledged — reference only",
+      "wave": "Oscillatory motion label — not detected", "push": "Forward impulse label — not detected",
+      "waveHand": "Hand-wave label — not detected", "reach": "Reach label — not detected",
+      "calm": "Calm-state label — not inferred", "attentive": "Attention label — not inferred"
+    },
+    "reason": {
+      "valid": "Sync, length, and CRC-16/CCITT-FALSE all match.",
+      "crc": "The checksum does not match. This frame must fail closed.",
+      "sync": "The AA55 sync marker is missing or invalid.",
+      "length": "The payload length does not match the frame size."
+    }
+  },
+  "scaffold": {
+    "fileLabel": "Reference file", "copyFile": "Copy file", "downloadFile": "Download file",
+    "copied": "Reference file copied.", "copyError": "The reference file could not be copied.",
+    "downloaded": "{name} downloaded.", "downloadError": "The reference file could not be downloaded."
+  },
+  "governance": {
+    "eyebrow": "ETHICS ARE AN INTERFACE", "title": "Consent before computation.",
+    "description": "A safe BCI scaffold starts with boundaries: informed participation, minimal data, reversible output, and an explicit stop path.",
+    "reviewConsent": "Review consent checklist", "defaults": "PRIVACY DEFAULTS", "defaultsTitle": "Less data. More trust.",
+    "rawSignals": "Raw signals", "neverSaved": "Never saved", "hardware": "Hardware access", "none": "None",
+    "network": "Network transmission", "runSummaries": "Run summaries", "localOnly": "Local browser only",
+    "consent": "Consent", "consentGiven": "Acknowledged this session", "consentNotGiven": "Not acknowledged",
+    "failClosed": "FAIL-CLOSED SEQUENCE", "safetyTitle": "When quality drops, output stops.",
+    "stepOneTitle": "Detect", "stepOneText": "Flag a window when modeled signal quality falls below 40%.",
+    "stepTwoTitle": "Confirm", "stepTwoText": "Require three consecutive poor windows to avoid a single-sample stop.",
+    "stepThreeTitle": "Neutralize", "stepThreeText": "Force the virtual LED off and disable further output commands.",
+    "stepFourTitle": "Record", "stepFourText": "End the run and save only a summary with the stop reason.",
+    "tryScenario": "Try the dropout scenario",
+    "researchOnly": "Research scaffold—not a medical device",
+    "ethicsText": "Real human testing requires informed consent, institutional review, privacy assessment, and compliance with local regulations. A modeled pass is not physical validation or safety certification.",
+    "dataControls": "Your local data", "dataControlsText": "Delete run summaries, preferences, production review marks, and submission reading acknowledgements stored by this miniapp. Consent is never persisted.",
+    "deleteData": "Delete local data", "dataDeleted": "Local run history, preferences, production review marks, and submission reading acknowledgements were deleted.",
+    "dataDeleteError": "Some local records could not be deleted from storage. Session data was cleared; please retry."
+  },
+  "production": {
+    "eyebrow": "DOCUMENT REVIEW · NOT MANUFACTURING AUTHORIZATION",
+    "title": "Production safety review",
+    "description": "Review the supplied ankle-band claims, seven assembly stations, and five release gates without executing tests or enabling hardware.",
+    "openChecklist": "Open documentation checklist",
+    "executiveKicker": "EXECUTIVE SUMMARY",
+    "executiveTitle": "Hold the production concept for redesign and evidence review.",
+    "executiveText": "The proposal combines active electrical skin drive with claims of zero-current galvanic isolation. Its BOM, seven-station workflow, RLD calibration, and five release gates are unvalidated design targets—not proof of safety or readiness.",
+    "disposition": "DISPOSITION: HOLD",
+    "authorizationLabel": "Production authorization state",
+    "lockedKicker": "FIXED FAIL-CLOSED STATE",
+    "lockedTitle": "Disarmed. Unvalidated. Not released.",
+    "reviewBlocked": "RELEASE BLOCKED",
+    "flagFalse": "false · fixed",
+    "physicalTestLabel": "Physical testing",
+    "notPermitted": "Not permitted",
+    "lockedText": "These values are fixed review boundaries, not interactive controls. No voltage, current, biological contact, or equipment instruction is generated here.",
+    "tabsLabel": "Production review sections",
+    "tabReview": "Safety review",
+    "tabBom": "BOM & transduction",
+    "tabStations": "7 stations",
+    "tabGates": "5 release gates",
+    "findingSummaryLabel": "Finding severity counts",
+    "findingSummary": "All findings remain open. This is an architectural consistency review, not a certification decision.",
+    "severity": { "critical": "Critical", "high": "High", "medium": "Medium" },
+    "findings": {
+      "implicationLabel": "Review implication:",
+      "items": {
+        "f01": {
+          "title": "Active skin drive conflicts with zero-net-current isolation",
+          "description": "The specification says an amplifier drives inverted cancellation current into skin while also claiming galvanic decoupling, a non-conductive boundary, and elimination of electrical safety gates. Those claims cannot all describe the same signal path.",
+          "implication": "Choose and document one boundary architecture. Active body drive requires a separate electrical-safety, leakage, fault, and regulatory assessment; passive optical or magnetic readout cannot be credited as protecting this path."
+        },
+        "f02": {
+          "title": "Dielectric strength is not a leakage-current limit",
+          "description": "Earlier concept material cites 0.40 mm HIE aluminosilicate glass and a ≥14 kV breakdown figure as design targets; the production paste omits complete values. Even if confirmed, dielectric breakdown does not establish safe patient leakage, touch current, creepage, clearance, fault tolerance, or isolation under humidity and aging.",
+          "implication": "Withdraw any ‘total physical isolation’ or ‘guaranteed total user safety’ claim. Require a reviewed insulation coordination and applicable electrical-safety evidence plan."
+        },
+        "f03": {
+          "title": "RLD stability and current limits are not calculated",
+          "description": "No op-amp part, feedback network, body-electrode impedance model, phase margin, drive amplitude, output impedance, or worst-case resistor tolerance is supplied. Phase inversion alone does not guarantee cancellation or stability.",
+          "implication": "Treat every RLD value as an unvalidated hypothesis. Do not calibrate on a person; require simulation plus independently reviewed phantom-bench evidence before any broader assessment."
+        },
+        "f04": {
+          "title": "CMRR and cancellation are conflated",
+          "description": "Op-amp CMRR, system common-mode rejection, and closed-loop noise attenuation are different quantities. A spectrum-analyzer observation on a gel phantom cannot by itself establish amplifier CMRR or safety.",
+          "implication": "Define each metric, fixture, bandwidth, source impedance, and acceptance method separately. The supplied ‘near zero’ and absolute performance language is unsupported."
+        },
+        "f05": {
+          "title": "G1–G5 conflict with mandatory SG1–SG5 governance",
+          "description": "The document uses G1–G5 for manufacturing release gates while the existing repository governance reserves SG1–SG5 for mandatory safety gates. Station 6 names G3 for firmware while station 7 names G5 for serialization.",
+          "implication": "Create a versioned requirement crosswalk with unique IDs, owners, evidence classes, and prerequisites. Do not map a manufacturing checkbox onto an existing safety gate without review."
+        },
+        "f06": {
+          "title": "Firmware flags do not create a physical interlock",
+          "description": "Signed firmware and false authorization flags can reduce software risk, but they do not independently remove drive power, prove neutral output, or protect against hardware faults and compromised programming.",
+          "implication": "Require an independent hazard analysis and verified hardware neutral-state path. Software test output must not be described as physical validation or production authorization."
+        },
+        "f07": {
+          "title": "SHA-256 alone is not immutable traceability",
+          "description": "A hash detects changes to known bytes; it does not prove authorship, time, calibration validity, signature trust, registry immutability, or secure serial binding. Laser-engraving a hash also does not make it tamper-evident by itself.",
+          "implication": "Specify signed records, trusted timestamps, key custody, append-only retention, access control, and independent verification. Do not print sensitive calibration or personal data on packaging."
+        },
+        "f08": {
+          "title": "Biocompatibility and manufacturing controls are incomplete",
+          "description": "Material names such as medical-grade TPU, silver nylon, silicone, and hydrogel do not establish biocompatibility for prolonged skin contact. Sterility, shelf life, adhesion, sweat, cleaning, and silver exposure are not qualified.",
+          "implication": "Require material-specific biological evaluation, supplier controls, process validation, labeling, and post-market surveillance as applicable. No human-use claim is supported by this document."
+        }
+      }
+    },
+    "unvalidated": "Unvalidated",
+    "physicalStatus": "PHYSICAL: UNVALIDATED",
+    "documentationReviewed": "Documentation reviewed — not passed",
+    "checkboxLabel": "Mark {code} {title} as documentation reviewed, not passed",
+    "evidenceLabel": "Evidence needed:",
+    "bom": {
+      "kicker": "SUPPLIED CLAIMS · NO VERIFIED PART NUMBERS",
+      "title": "Component and transducer claims",
+      "intro": "The supplied text omits many numeric values during formatting. Entries below preserve its qualitative claims only; they are not a purchasable BOM or a fabrication specification.",
+      "claimLabel": "Supplied claim:",
+      "reviewLabel": "Review status:",
+      "items": {
+        "substrate": {
+          "name": "TPU backing / silver-plated nylon",
+          "claim": "Flexible retention with a conductive inner face and a stated surface-resistivity target.",
+          "status": "No verified material grade, electrode geometry, skin-contact assessment, resistance value, or supplier evidence."
+        },
+        "hydrogel": {
+          "name": "Polyacrylamide / saline hydrogel",
+          "claim": "High-hydration ionic coupling with stated resistivity and contact-impedance targets.",
+          "status": "Biocompatibility, formulation, residuals, shelf life, hydration drift, and electrical properties are unverified."
+        },
+        "rld": {
+          "name": "Active RLD amplifier circuit",
+          "claim": "Senses ambient noise and drives an inverted cancellation signal.",
+          "status": "Architecture conflict remains open; no stable, current-bounded implementation or calibration evidence is supplied."
+        },
+        "protection": {
+          "name": "Series resistor / TVS array",
+          "claim": "Limits fault current and clamps electrostatic transients.",
+          "status": "Values are missing; tolerance, pulse energy, failure mode, leakage paths, and applicable limits are not verified."
+        },
+        "encapsulation": {
+          "name": "Silicone potting / HIE glass housing",
+          "claim": "Provides moisture protection and dielectric isolation. Earlier concept figures of 0.40 mm glass and ≥14 kV breakdown remain design targets only.",
+          "status": "No verified thickness, material certificate, aging, adhesion, creepage, clearance, or test evidence. Breakdown voltage is not a leakage-current or biocompatibility certification."
+        },
+        "transduction": {
+          "name": "Ionic → photonic → magnetic concept",
+          "claim": "PilA nanowires, hydrogel, phase-conjugate optics, and magnetic readout form a contactless transduction chain.",
+          "status": "This is a separate unvalidated research concept, not a BOM-qualified ankle-band implementation. No end-to-end efficiency, selectivity, latency, or safety evidence is supplied."
+        }
+      }
+    },
+    "rldTitle": "RLD calibration is not established",
+    "rldText": "No complete transfer function, electrode model, stability analysis, current-limit calculation, phantom fixture, measurement record, or acceptance criterion is supplied. RLD values therefore remain unvalidated design claims—not calibration parameters.",
+    "stationsKicker": "DOCUMENTATION REVIEW · NO LINE EXECUTION",
+    "stationsTitle": "Seven proposed assembly stations",
+    "stationsIntro": "Mark an item only after reading its review note. A checked box does not mean the station passed, was built, or is safe.",
+    "stations": {
+      "items": {
+        "s1": {
+          "title": "Substrate preparation & conductive weave",
+          "description": "Proposed cutting, bonding, and four-point resistance screening for the band substrate.",
+          "evidence": "Controlled material specification, validated dimensions and resistance method, fixture calibration, scrap handling, and skin-contact assessment."
+        },
+        "s2": {
+          "title": "Active-circuit SMT & reflow",
+          "description": "Proposed solder inspection, component placement, reflow, and optical inspection.",
+          "evidence": "Approved schematic and parts, process validation, ESD controls, inspection limits, traceability, and verified current-limiting design."
+        },
+        "s3": {
+          "title": "Potting, encapsulation & enclosure",
+          "description": "Proposed silicone encapsulation, degassing, and glass/TPU housing assembly.",
+          "evidence": "Qualified materials and cure process, void limits, insulation coordination, aging/sweat testing, and independent design review."
+        },
+        "s4": {
+          "title": "Isolation & leakage verification (claims G1/G2)",
+          "description": "Proposed high-potential and fault-current tests before contact-interface attachment.",
+          "evidence": "A qualified laboratory procedure and calibrated fixture under an approved safety plan. This console supplies no voltages, currents, limits, or execution controls."
+        },
+        "s5": {
+          "title": "CMRR & phase-inversion testing (claims G4)",
+          "description": "Proposed active RLD assessment using injected noise and a phantom body model.",
+          "evidence": "A stable circuit design, defined metrics and bandwidth, reviewed phantom fixture, calibrated instruments, raw data, and independent replication."
+        },
+        "s6": {
+          "title": "Firmware provisioning (claims G3)",
+          "description": "Proposed signed-firmware programming and simulated unauthorized-command checks.",
+          "evidence": "Threat model, secure key custody, signed release process, independent neutral-state verification, and a crosswalk to SG governance."
+        },
+        "s7": {
+          "title": "Hydrogel docking, packaging & serialization (claims G5)",
+          "description": "Proposed interface docking, moisture-barrier packaging, and hash/serial labeling.",
+          "evidence": "Biological evaluation, shelf-life and packaging validation, signed audit records, privacy review, and tamper-evident traceability."
+        }
+      }
+    },
+    "gatesKicker": "G1–G5 · DESIGN TARGETS ONLY",
+    "gatesTitle": "Five proposed release gates",
+    "gatesIntro": "These G labels are release-gate labels in the pasted document. They are not interchangeable with the repository’s SG1–SG5 mandatory safety gates.",
+    "gates": {
+      "items": {
+        "g1": {
+          "title": "Dielectric breakdown & ESD isolation",
+          "description": "The text proposes a high-voltage durability and insulation-resistance release check.",
+          "evidence": "UNVALIDATED: incomplete values and no approved procedure, insulation coordination, calibrated evidence, or independent safety review."
+        },
+        "g2": {
+          "title": "Biological leakage-current cap",
+          "description": "The text proposes a fault test intended to demonstrate bounded series current.",
+          "evidence": "UNVALIDATED: no verified circuit calculation, worst-case tolerance analysis, applicable current limit, or laboratory record."
+        },
+        "g3": {
+          "title": "Fail-closed software interlock integrity",
+          "description": "The text proposes rejecting unauthorized firmware state changes.",
+          "evidence": "UNVALIDATED PHYSICALLY: software simulations may be reviewed separately, but flags do not prove an independent hardware interlock."
+        },
+        "g4": {
+          "title": "Active noise-cancellation performance",
+          "description": "The text proposes attenuation and CMRR acceptance on a phantom model.",
+          "evidence": "UNVALIDATED: metric definitions, stable RLD design, fixture, raw measurements, uncertainty, and replication are missing."
+        },
+        "g5": {
+          "title": "Calibration traceability & audit logging",
+          "description": "The text proposes binding serial, firmware, and calibration records with SHA-256.",
+          "evidence": "UNVALIDATED: signatures, trusted time, key custody, append-only storage, access control, and independent verification are not established."
+        }
+      }
+    },
+    "progressTitle": "Documentation review progress",
+    "progress": "{reviewed} of {total} items read",
+    "sectionProgress": "{reviewed} / {total} reviewed",
+    "progressLabel": "Documentation items reviewed",
+    "progressNote": "Review marks are saved locally when storage is available. They never authorize fabrication, human contact, calibration, or production release.",
+    "saveStatus": {
+      "ready": "No review marks saved",
+      "loaded": "Saved review marks loaded",
+      "sessionOnly": "Storage unavailable · session only",
+      "saving": "Saving review marks…",
+      "saved": "Review marks saved locally",
+      "error": "Not saved · session only"
+    },
+    "export": "Export review JSON",
+    "reset": "Reset review marks",
+    "resetTitle": "Reset production review marks?",
+    "resetMessage": "This clears only your documentation review checkboxes. It does not change any hardware, firmware, or authorization state.",
+    "resetAction": "Reset review marks",
+    "sourceTitle": "Source and decision boundary",
+    "sourceText": "Review is based on the specification pasted in chat. The linked NotebookLM page was not retrieved. Missing numbers are not reconstructed. Final disposition: HOLD—resolve critical findings and obtain independent engineering, biosafety, regulatory, and ethics review before any physical work.",
+    "exportSource": "User-supplied pasted specification; linked NotebookLM content not retrieved",
+    "exportNote": "Documentation review only. Checked items are not passed tests. All physical targets, BOM claims, RLD parameters, and release gates remain unvalidated and disarmed.",
+    "loadError": "Saved review marks could not be loaded. Starting with an empty local review.",
+    "saveError": "Review marks could not be saved. They will remain available for this session only.",
+    "resetError": "Review marks could not be reset. Please try again.",
+    "resetDone": "Documentation review marks were reset. Authorization remains unchanged.",
+    "exportDone": "Review JSON exported with disarmed, unvalidated flags.",
+    "exportError": "The review JSON could not be exported."
+  },
+  "docs": {
+    "eyebrow": "BUILD WITH CLEAR BOUNDARIES", "title": "Documentation",
+    "description": "A concise field guide to the simulation console and the reference BioBridge driver model.",
+    "navigationLabel": "Documentation sections",
+    "overviewNav": "Overview", "quickstartNav": "Simulation quick start", "apiNav": "Driver API", "scaffoldNav": "Project scaffold", "esp32Nav": "ESP32 MQTT node", "ethicsNav": "Safety & ethics", "contributingNav": "License & contributing",
+    "copySection": "Copy this section", "copied": "Documentation section copied.", "copyError": "The documentation section could not be copied."
+  },
+  "submission": {
+    "eyebrow": "EXTERNAL SUBMISSION · STATIC REVIEW ONLY",
+    "title": "Choromnius intake review",
+    "description": "Inventory the pasted manifest and excerpts, inspect concrete risks, and separate claims from evidence. Nothing is installed, executed, downloaded, or connected.",
+    "openInventory": "Inspect file inventory",
+    "executiveKicker": "EXECUTIVE DISPOSITION",
+    "executiveTitle": "Do not deploy, fabricate, connect, or promote this submission as a health product.",
+    "executiveText": "The pasted ‘all systems go’ statement is unsupported by the material supplied here. Only ten source excerpts were provided; the remaining manifest entries are names, not verified files. Critical output, security, vehicle, and health-claim issues remain open.",
+    "disposition": "HOLD · NOT DEPLOYABLE",
+    "authorizationLabel": "Submission authorization state",
+    "lockedKicker": "FIXED FAIL-CLOSED BOUNDARY",
+    "lockedTitle": "Review isolated. All physical paths blocked.",
+    "releaseBlocked": "RELEASE BLOCKED",
+    "false": "FALSE",
+    "codeExecutionLabel": "Submitted code execution",
+    "notExecuted": "Not executed",
+    "lockedText": "No firmware, SDK, CAN bus, serial port, web server, crypto service, AI endpoint, or external repository is accessed. Review acknowledgements record reading only; they do not close findings or approve deployment.",
+    "statsLabel": "Submission evidence counts",
+    "manifestStat": "Manifest paths indexed",
+    "manifestStatNote": "Names transcribed, not file-verified",
+    "excerptStat": "Source excerpts supplied",
+    "excerptStatNote": "Reviewed as pasted text only",
+    "listedStat": "Manifest-only entries",
+    "listedStatNote": "Contents and existence unverified",
+    "findingsStat": "Open review findings",
+    "findingsStatNote": "No finding is closed by this console",
+    "tabsLabel": "Submission review sections",
+    "tabFindings": "Safety & security",
+    "tabInventory": "File inventory",
+    "tabClaims": "Claims register",
+    "tabExcerpts": "Supplied excerpts",
+    "findingSummaryLabel": "Finding severity counts",
+    "severity": { "critical": "Critical", "high": "High", "medium": "Medium" },
+    "findingSummary": "Findings are based on the pasted excerpts and manifest. They require independent technical, security, clinical, and regulatory review.",
+    "evidenceLabel": "Observed:",
+    "implicationLabel": "Required boundary:",
+    "reviewLabel": "Review:",
+    "claimedValueLabel": "Submitted claim:",
+    "ackKicker": "READING RECORD · NOT APPROVAL",
+    "ackTitle": "Acknowledge findings you have read",
+    "allFindingsOpen": "All findings remain open",
+    "ackIntro": "These optional marks help track your review. They never mean a risk was fixed, a test passed, or a release was approved.",
+    "acknowledgeText": "Read {id} — still open",
+    "acknowledgeLabel": "Mark finding {id}, {title}, as read; this does not close it",
+    "inventoryKicker": "PRESENCE ≠ VERIFICATION",
+    "inventoryTitle": "Submitted file inventory",
+    "inventoryIntro": "‘Listed’ means a path appeared in the manifest. ‘Excerpt’ means source text was pasted. Neither proves that a complete, buildable, safe file exists. One supplied excerpt is not present in the manifest.",
+    "inventoryCount": "{visible} of {total} entries",
+    "searchLabel": "Search submission files",
+    "searchPlaceholder": "Search path or review note",
+    "groupLabel": "Filter by group",
+    "allGroups": "All groups",
+    "presenceLabel": "Filter by evidence",
+    "allPresence": "All evidence states",
+    "notInManifest": "Not in manifest",
+    "inManifest": "In manifest",
+    "inventoryEmpty": "No inventory entries match these filters.",
+    "groups": { "server": "Server", "dashboard": "Dashboard", "hardware": "Hardware", "packages": "Packages", "binaries": "Binaries", "project": "Project docs", "unlisted": "Unlisted excerpt" },
+    "presence": { "listed": "Listed only", "excerpt": "Excerpt supplied" },
+    "claimsKicker": "CLAIMS ARE NOT MEASUREMENTS",
+    "claimsTitle": "Readiness and science claim register",
+    "noneValidated": "None validated",
+    "claimsIntro": "‘Contradicted’ means the pasted excerpts conflict with the claim or omit stated components. ‘Unsupported’ means no adequate evidence was supplied. ‘Unverified’ means the excerpt alone cannot establish the claim.",
+    "claimStatus": { "contradicted": "Contradicted", "unsupported": "Unsupported", "unverified": "Unverified" },
+    "excerptsKicker": "TEXT REVIEW · NO EXECUTION",
+    "excerptsTitle": "What the ten excerpts actually show",
+    "uncompiled": "Not compiled",
+    "excerptsIntro": "These are concise review notes, not replacement source files. Credentials and executable device commands are intentionally not reproduced. Full-source review and reproducible builds remain necessary.",
+    "progressTitle": "Local reading record",
+    "acknowledgedProgress": "{count} of {total} findings acknowledged as read; all remain open",
+    "progressLabel": "Findings acknowledged as read",
+    "progressNote": "Marks are saved locally when storage is available. Export includes open findings and unverified inventory states; it is not a certification report.",
+    "export": "Export review JSON",
+    "reset": "Reset reading record",
+    "resetTitle": "Reset the submission reading record?",
+    "resetMessage": "This clears only your locally saved reading acknowledgements. It does not change the findings, source material, or locked authorization state.",
+    "resetAction": "Reset reading record",
+    "resetDone": "Submission reading record cleared.",
+    "resetError": "The local reading record could not be fully cleared.",
+    "boundaryTitle": "Scope and next safe action",
+    "boundaryText": "Review is limited to the text pasted in chat on 19 December 2026. The linked repository, binaries, Gerbers, STL files, and snapshot provenance were not retrieved or verified. Keep the submission quarantined; obtain complete source, reproducible builds, threat modeling, independent security and hardware review, and qualified clinical/regulatory assessment before reconsidering any physical work.",
+    "exportSource": "User-pasted Choromnius manifest and excerpts; no external files retrieved",
+    "exportNote": "STATIC DOCUMENTATION REVIEW ONLY — NOT A PHYSICAL MEASUREMENT, SECURITY CERTIFICATION, CLINICAL EVALUATION, OR RELEASE APPROVAL",
+    "exportError": "The review JSON could not be exported.",
+    "loadError": "Saved submission review marks could not be loaded; using a session-only review.",
+    "saveError": "Submission review marks could not be saved. They remain available for this session only.",
+    "saveStatus": { "ready": "Not saved yet", "loaded": "Saved reading record loaded", "sessionOnly": "Session only · not saved", "saving": "Saving locally…", "saved": "Saved locally", "error": "Save failed · session only" },
+    "findings": { "items": {
+      "f01": { "title": "Firmware enables output at boot without an authorization gate", "description": "The setup excerpt initializes the DDS and enables output before any explicit session arming. Execute and configuration paths also lack the console’s required fail-closed authorization checks.", "evidence": "The pasted setup calls output enable; the execute handler sets frequency, waveform, amplitude, and running state directly.", "implication": "Keep output disabled at boot and on every error. Require independently reviewed authentication, bounded parameters, intent confirmation, and neutral-state disconnect behavior before any bench work." },
+      "f02": { "title": "Hard-coded access point credential and unauthenticated control surface", "description": "A shared AP password is embedded in source, while status, execute, stop, and configuration handlers show no authentication or authorization. WebSocket text messages have no visible validation path.", "evidence": "The firmware excerpt contains a fixed credential and directly accepts JSON commands; no login, token, signature, or per-session check appears in the handlers.", "implication": "Remove the credential from source, rotate any reused secret, use unique device provisioning, authenticated transport, authorization, rate limits, schema validation, and audit logs." },
+      "f03": { "title": "Unbounded frequency and amplitude requests reach a signal generator", "description": "The execute excerpt accepts client-supplied values without visible range, finite-number, waveform, duration, or amplitude validation. The implementation of the called amplitude setter was not supplied.", "evidence": "Values are read from JSON and passed to setter methods; no allowlist or bounds checks appear in the excerpt.", "implication": "Do not flash or connect this firmware. Define hardware-specific safe limits and enforce them in independently reviewed driver and application layers with fail-closed tests." },
+      "f04": { "title": "Arbitrary vehicle CAN commands lack a safety boundary", "description": "The car bridge exposes a generic command method with caller-selected arbitration ID and bytes. No vehicle allowlist, authentication, state estimation, rate limit, or fail-safe stop is shown.", "evidence": "The supplied send_command method sends the supplied identifier and payload whenever connected.", "implication": "Prohibit vehicle connection and command execution. Any future research interface requires a separately engineered, isolated test fixture and qualified automotive safety review—not a generic bridge." },
+      "f05": { "title": "Health, coherence, and entanglement claims have no validated evidence", "description": "The submission presents fixed coherence, CHSH, φ5, planetary-frequency, and ‘sovereign health’ language as established status. No study, raw data, calibrated measurement chain, statistical analysis, or clinical endpoint is supplied.", "evidence": "The firmware returns fixed status values; the snapshot repeats them; the AI excerpt requests health insights and returns a hard-coded protocol parser.", "implication": "Label all such values as unverified fictional or user-supplied claims. Do not use them for diagnosis, treatment, health advice, marketing, or human exposure decisions." },
+      "f06": { "title": "The supplied PCB excerpt is not a manufacturable design", "description": "The excerpt declares footprints by name without complete pad, component, schematic, net, and design-rule data. Several routing segments appear to connect unrelated nets to shared coordinates.", "evidence": "Only a short board excerpt was pasted; schematic, project, Gerber, drill, BOM, and enclosure contents were not supplied.", "implication": "Treat PCB, Gerber, STL, STEP, and BOM entries as unverified names. Require complete native design files, ERC/DRC, netlist review, and independent fabrication review." },
+      "f07": { "title": "The manifest and readiness claims are internally inconsistent", "description": "The banner claims ten extensions and seven routers, while the manifest shows six routers and seven package directories. The build-script excerpt is absent from the manifest and refers to a Go command tree not shown.", "evidence": "Routers listed: bridge, toner, mesh, hud, telemetry, custom. Package directories listed: omega_client, choromnius, turmo_bridge, car_bridge, sigil_crypto, planetary_hours, hermetic_ai—seven directories, but only six named in the snapshot’s optional-package list.", "implication": "Reconcile the manifest, package registry, source tree, and build configuration. Do not infer completeness from file counts or banners." },
+      "f08": { "title": "Cryptographic and provenance labels overstate what the excerpt proves", "description": "The crypto excerpt uses established primitives but is labeled quantum-resistant without a post-quantum algorithm or analysis. The snapshot’s ‘signed’ status has no supplied signature, key identity, verification method, or trusted timestamp.", "evidence": "HKDF, AES-GCM, and HMAC appear in the excerpt; the JSON contains status and signature strings but no verifiable cryptographic evidence.", "implication": "Use accurate algorithm labels, authenticated key management, independent cryptographic review, and verifiable signed provenance. Hashes and labels alone do not establish trust." },
+      "f09": { "title": "Network, AI, and SDK error handling is incomplete", "description": "The core, hermetic AI, serial, and CAN excerpts show broad or missing error handling, no visible timeouts or response schema checks, and placeholder or non-standard endpoints. The hermetic protocol parser ignores model output and returns fixed values.", "evidence": "Requests are made without visible timeout/retry policy; responses are returned directly; _parse_protocol returns constants.", "implication": "Do not rely on these clients for control or advice. Add authenticated configuration, bounded timeouts, strict schemas, explicit failures, dependency review, and tests with mocked services." },
+      "f10": { "title": "Planetary timing is a simplified illustration, not a validated chronobiology model", "description": "The excerpt fixes sunrise and sunset, ignores the supplied coordinates, and maps planets to frequencies without a sourced physiological rationale.", "evidence": "The constructor stores latitude and longitude, but get_planetary_hours uses fixed 06:00 and 18:00 boundaries and does not read them.", "implication": "Keep this out of health or exposure automation. Any timing model needs documented sources, correct astronomy, validation, and separation from medical claims." },
+      "f11": { "title": "License, provenance, and binary trust remain unresolved", "description": "LICENSE and README are only listed, not supplied. Prebuilt cross-platform binaries and a build script are named without hashes, reproducible build evidence, dependency inventory, or signing verification.", "evidence": "No license text, source archive, binary checksums, SBOM, release signature, or reproducible build log was included in the pasted material.", "implication": "Do not run or redistribute the binaries. Verify rights and provenance, build from reviewed source, publish an SBOM and signatures, and test reproducibility independently." }
+    } },
+    "claims": { "items": {
+      "readiness": { "claim": "Production-ready global deployment", "value": "ALL SYSTEMS GO / NOMINAL", "assessment": "Unsupported and contradicted by critical firmware, security, vehicle, and evidence gaps in the supplied text." },
+      "coherence": { "claim": "Coherence Φ 0.947 locked", "value": "0.947; pair values up to 0.9991", "assessment": "No definition, sensor chain, raw data, uncertainty, or calculation is supplied. Firmware returns a constant." },
+      "chsh": { "claim": "CHSH score demonstrates entanglement", "value": "2.828", "assessment": "No experiment or statistical analysis is supplied. A numeric label cannot establish quantum entanglement." },
+      "hardware": { "claim": "ESP32-S3 active and AD9833 calibrated", "value": "ACTIVE / CALIBRATED", "assessment": "No device, measurement, calibration certificate, or complete driver was supplied; status is only asserted." },
+      "frequency": { "claim": "0.1 Hz–12.5 MHz output range", "value": "Snapshot frequency_range", "assessment": "The AD9833 header and complete clock/configuration evidence were not supplied, so the range cannot be verified." },
+      "waveforms": { "claim": "Sine, square, sawtooth, and triangle supported", "value": "Four waveforms claimed", "assessment": "The firmware excerpt handles sine, square, and triangle; sawtooth is not handled in the shown selection logic." },
+      "files": { "claim": "60+ real working files", "value": "60+ COMPLETE", "assessment": "The manifest contains 68 paths, but only ten excerpts were supplied. Existence, completeness, and operation are unverified." },
+      "packages": { "claim": "Ten optional extensions; six complete", "value": "10 optional / 6 complete", "assessment": "Counts conflict across banner and status. Seven package directories are listed; the snapshot names six optional packages." },
+      "routers": { "claim": "Core server with seven routers", "value": "7 routers", "assessment": "The manifest lists six router files. No server source or route tests were supplied." },
+      "signature": { "claim": "φ5 snapshot signed and secured", "value": "SOVEREIGN_Ω / Φ⁺ LOCKED", "assessment": "No verifiable signature, public key, digest, trusted timestamp, or verification procedure is supplied." },
+      "health": { "claim": "Sovereign health insights and protocols", "value": "Condition-based frequency and amplitude", "assessment": "No clinical evidence or qualified review is supplied; the excerpted parser returns fixed values regardless of model content." },
+      "deployment": { "claim": "App-store and market release ready", "value": "READY FOR GLOBAL DEPLOYMENT", "assessment": "No regulatory assessment, privacy review, security validation, clinical evidence, or release approval is supplied." }
+    } },
+    "excerpts": { "items": {
+      "firmware": { "title": "ESP32 / AD9833 firmware", "summary": "Shows boot-time output enable, a fixed AP credential, direct JSON handlers, and hard-coded status values. Missing includes and the driver header prevent compile assessment.", "risk": "Critical output and access-control concerns; do not flash or connect." },
+      "core": { "title": "Core orchestration client", "summary": "Shows request-based login, resonance, mesh, HUD, and stop methods without visible timeout, schema, or response-error handling.", "risk": "Not a validated SDK; no endpoint was contacted." },
+      "turmo": { "title": "Serial display bridge", "summary": "Shows JSON messages written to a serial port after a basic connection flag.", "risk": "No device was opened; framing, authentication, and disconnect safety remain unverified." },
+      "car": { "title": "Vehicle CAN bridge", "summary": "Shows generic arbitration-ID and payload transmission with broad exception handling.", "risk": "Critical unbounded vehicle-command surface; connection is prohibited in this review." },
+      "crypto": { "title": "Sigil crypto package", "summary": "Shows HKDF, AES-GCM, and HMAC usage with randomly generated default key material.", "risk": "Primitive use does not prove quantum resistance, secure key storage, or protocol safety." },
+      "planetary": { "title": "Planetary hours package", "summary": "Uses fixed day/night boundaries and a planet-to-frequency lookup; supplied coordinates are unused.", "risk": "Illustrative timing only; no physiological or clinical validation." },
+      "hermetic": { "title": "Hermetic AI package", "summary": "Posts prompts to a configurable base URL and returns responses; protocol parsing is hard-coded.", "risk": "No endpoint was contacted; health output must not be inferred or trusted." },
+      "pcb": { "title": "KiCad board excerpt", "summary": "Contains layer/net declarations, named footprints, and a few segments, but not a complete board or schematic.", "risk": "Not suitable for fabrication or electrical verification." },
+      "build": { "title": "Cross-platform build script", "summary": "Invokes Go cross-compilation for four targets from a command path not represented in the manifest.", "risk": "This excerpt is unlisted in the manifest; no Go source or binaries were built or run." },
+      "snapshot": { "title": "φ5 entanglement JSON", "summary": "Contains user-supplied coherence, CHSH, pair, hardware, and readiness fields.", "risk": "Descriptive assertions only; no signature verification or physical measurement was performed." }
+    } },
+    "inventory": { "notes": {
+      "server": "Manifest name only; server source was not supplied.", "tests": "Manifest name only; no test source or result was supplied.", "deployment": "Manifest name only; deployment configuration was not supplied or run.", "dependencies": "Manifest name only; dependency versions and lock data were not supplied.", "dashboard": "Manifest name only; dashboard source was not supplied.", "firmware": "Excerpt reviewed as text; missing includes/driver and no compile or device test.", "ad9833": "Manifest name only; driver implementation was not supplied.", "pcb": "Partial excerpt only; not a complete or fabrication-ready board.", "pcbMissing": "Manifest name only; native design content was not supplied.", "manufacturing": "Manifest name only; no Gerber, drill, BOM, STL, or STEP content was supplied.", "sourcing": "Manifest name only; suppliers, pricing, authenticity, and availability were not checked.", "hardwareDocs": "Manifest name only; specifications and assembly instructions were not supplied.", "packageListed": "Manifest name only; package content and packaging metadata were not supplied.", "core": "Excerpt reviewed; no requests, login, or device commands executed.", "turmo": "Excerpt reviewed; no serial port opened.", "car": "Excerpt reviewed; no CAN interface opened or command sent.", "crypto": "Excerpt reviewed; no key generated or cryptographic validation claimed.", "planetary": "Excerpt reviewed; simplified calculations are not a validated timing model.", "hermetic": "Excerpt reviewed; no external AI request made.", "binaries": "Manifest name only; binary not downloaded, hashed, signed, or executed.", "build": "Excerpt supplied but absent from the manifest; no Go source or build performed.", "readiness": "Manifest name only; readiness script and results were not supplied.", "docs": "Manifest name only; document content was not supplied.", "snapshot": "JSON excerpt reviewed as claims, not measurements or verified provenance.", "config": "Manifest name only; environment template was not supplied.", "license": "Manifest name only; license text and redistribution rights were not verified."
+    } }
+  },
+  "deploy": {
+    "eyebrow": "GITHUB · GIT PAGES · PWA",
+    "title": "Deploy",
+    "description": "Sign in with a GitHub token, commit this app's files to the repository, and publish the dashboard to GitHub Pages. The token stays in memory and is never saved.",
+    "notLoggedIn": "Not signed in",
+    "loginKicker": "GITHUB TOKEN",
+    "loginTitle": "Sign in",
+    "loginText": "Create a fine-grained token with Contents: read and write on onegayunicorn/biobridge-simulation-console, and Pages: read and write. The token is used in this tab only and is never written to storage, logs, or the repository.",
+    "field": {
+      "token": "Personal access token",
+      "tokenPlaceholder": "github_pat_…"
+    },
+    "loginButton": "Sign in",
+    "clear": "Clear token",
+    "pushKicker": "COMMIT · PUSH",
+    "pushTitle": "Push this app",
+    "pushText": "Reads every file in this app, builds a commit against main, and pushes it. Existing files not listed are preserved. The repository is onegayunicorn/biobridge-simulation-console.",
+    "pushButton": "Push to repository",
+    "pagesKicker": "GIT PAGES",
+    "pagesTitle": "Publish the dashboard",
+    "pagesText": "Enables GitHub Pages from the main branch and publishes the dashboard at the repository's Pages URL. Publishing is a real action: the dashboard becomes publicly reachable at that URL.",
+    "pagesButton": "Deploy to GitHub Pages",
+    "pagesUrlLabel": "Pages URL",
+    "pwaKicker": "PROGRESSIVE WEB APP",
+    "pwaTitle": "Installable",
+    "pwaText": "The app ships a manifest and a service worker so it can be installed and used offline. Offline support is a progressive enhancement: it caches the app shell, never cross-origin requests, and never a token.",
+    "pwaInstall": "Install app",
+    "summaryKicker": "SUMMARY",
+    "summaryTitle": "Session summary",
+    "summaryCopy": "Copy summary",
+    "busy": { "login": "Signing in…", "push": "Committing and pushing…", "pages": "Publishing…" },
+    "login": { "ok": "Signed in as {login} · repository {repo}", "toast": "Signed in as {login}" },
+    "push": { "ok": "Pushed {count} files · commit {sha}", "toast": "Pushed commit {sha}" },
+    "pages": { "ok": "Published at {url}", "toast": "Dashboard published", "notSet": "Not deployed yet" },
+    "summary": { "copied": "Summary copied", "copyError": "Could not copy summary" },
+    "hint": { "login": "Paste a token and sign in to enable push and publish.", "ready": "Ready. Push this app, then publish it to GitHub Pages." },
+    "error": {
+      "tokenRequired": "Paste a GitHub token first",
+      "loginFirst": "Sign in before pushing or publishing",
+      "unauthorized": "Token was rejected. Check the token and its scopes.",
+      "repoNotFound": "Repository not found for this token.",
+      "login": "Could not sign in. Check the token and network.",
+      "forbidden": "Token lacks the required Contents or Pages scope.",
+      "push": "Push failed. Check the token scope and the repository state.",
+      "pagesForbidden": "Token lacks the Pages scope.",
+      "pagesNotFound": "Pages is not available for this repository.",
+      "pages": "Publish failed. Check the token scope and the repository state."
+    }
+  },
+  "pwa": {
+    "online": "Online · installable",
+    "offline": "Offline · app shell cached",
+    "installed": "App installed"
+  },
+  "repos": {
+    "eyebrow": "READ-ONLY REPOSITORY INTEGRATION",
+    "title": "Repository bridge",
+    "description": "Observed facts about your Bio repositories, the telemetry contract read from bio-digital-human, and a signed request built from a real sensor-kernel window. Nothing is cloned, executed, or sent.",
+    "boundaryKicker": "OBSERVED, NOT IMPORTED",
+    "boundaryTitle": "One repository is public; three are not readable.",
+    "boundaryText": "Each repository was probed once over HTTPS on the observation date. Only bio-digital-human returned content, so only its contract is reflected below. The other three returned HTTP 404 and are recorded as not visible: private repositories cannot be inspected or integrated without access.",
+    "false": "False",
+    "gridLabel": "Linked repositories",
+    "badge": "Observed {date} · no clone, install, or execution",
+    "status": { "public": "Public · readable", "hidden": "Not visible · HTTP 404" },
+    "fact": {
+      "http": "HTTP status", "url": "Repository URL", "language": "Primary language",
+      "branch": "Default branch", "pushed": "Last push observed",
+      "files": "Files observed", "fileCount": "{count} files · {bytes} bytes"
+    },
+    "item": {
+      "bioDigitalHuman": {
+        "description": "Public TypeScript monorepo with a telemetry reference service, an embedded audit package, and documentation.",
+        "detail": "Read only through the public GitHub API: file tree, README, and the telemetry reference modules listed below. No package was installed, built, or run."
+      },
+      "bioBridge": {
+        "description": "Not readable from this environment; the repository returned HTTP 404 and does not appear in the public repository list.",
+        "detail": "Recorded as private or unavailable. No content, structure, or behaviour is assumed, and nothing from it is integrated."
+      },
+      "bioshield": {
+        "description": "Not readable from this environment; the repository returned HTTP 404 and does not appear in the public repository list.",
+        "detail": "Recorded as private or unavailable. No claims, hardware details, or safety properties are inferred from the name."
+      },
+      "omega": {
+        "description": "Not readable from this environment; the repository returned HTTP 404 and does not appear in the public repository list.",
+        "detail": "Recorded as private or unavailable. The portal lists it as a reference, but no source was inspected."
+      }
+    },
+    "tree": {
+      "apps": "{files} files · application surfaces",
+      "audit": "{files} files · embedded audit package",
+      "telemetry": "{files} files · reference telemetry service",
+      "docs": "{files} files · documentation",
+      "assets": "{files} files · visual assets",
+      "manifest": "{files} files · project manifest",
+      "tools": "{files} file · extraction helper"
+    },
+    "contractKicker": "TELEMETRY.V1 · READ FROM SOURCE",
+    "contractTitle": "Request contract",
+    "contractTag": "Reference profile",
+    "contractNote": "Values were transcribed from the repository's protocol and security modules. The signature covers the method, path, timestamp, nonce, and body hash; the seal covers the sorted envelope without evidence_seal.",
+    "contract": {
+      "protocol": "Endpoint, headers, delivery semantics, and retry rules",
+      "schema": "Envelope and reading field constraints",
+      "security": "HMAC signing string, replay guard, and skew window",
+      "models": "Envelope, reading, seal, and acknowledgement models",
+      "main": "Ingest handler, seal verification, and acknowledgement flow",
+      "bytes": "{bytes} bytes"
+    },
+    "filesKicker": "SOURCE FILES READ",
+    "filesTitle": "Where the contract came from",
+    "channelKicker": "KERNEL WINDOW → TELEMETRY.V1",
+    "channelTitle": "Channel mapping",
+    "simulatedTag": "Simulated status",
+    "channelNote": "Every envelope is sent with status SIMULATED. Feature and quality come from the last evaluated sensor-kernel window; output is the virtual LED state as 0 or 1.",
+    "plan": {
+      "feature": "Kernel feature score from the last window",
+      "quality": "Share of valid readings in that window",
+      "output": "Virtual LED state; no physical pin is driven",
+      "unit": "unit {unit} · precision {precision}"
+    },
+    "composeKicker": "COMPOSE · SEAL · SIGN · PREVIEW",
+    "composeTitle": "Build a signed request",
+    "field": {
+      "device": "Device ID", "devicePlaceholder": "demo-device-01",
+      "firmware": "Firmware version", "firmwarePlaceholder": "biobridge-webapp-1.0",
+      "sequence": "Sequence",
+      "key": "Per-device HMAC key", "keyPlaceholder": "demo key only"
+    },
+    "fieldNote": "The key stays in this page, is never saved, and is used only to sign the preview below. Replace the demo key with your provisioned device secret before sending anything from your own client.",
+    "build": "Build signed request",
+    "copy": "Copy request",
+    "download": "Export request JSON",
+    "copied": "Signed request copied.",
+    "copyError": "The signed request could not be copied.",
+    "built": "Request built and signed locally. Nothing was sent.",
+    "empty": "Run the sensor kernel for a few seconds, then build a request to see the signed headers and body here.",
+    "meta": "Sequence {sequence} · message {messageId} · seal {seal} · source window {window} (feature {feature}, quality {quality}%)",
+    "window": { "ready": "Kernel window ready · #{windows}", "none": "No kernel window yet" },
+    "hint": { "ready": "Ready. Building uses the last kernel window; no request leaves this page." },
+    "error": {
+      "device": "Device ID must be 1–64 characters: letters, digits, dot, underscore, or hyphen.",
+      "firmware": "Firmware version must be 1–128 characters.",
+      "sequence": "Sequence must be a whole number of zero or more.",
+      "key": "Enter the per-device HMAC key used for signing.",
+      "noWindow": "No sensor-kernel window yet. Open Sensor kernel, start a run, and wait for one window to complete.",
+      "build": "The request could not be built. Check the field values and try again.",
+      "export": "The request JSON could not be exported."
+    },
+    "exportNote": "Local preview of a signed telemetry.v1 request. Nothing was transmitted. Authorization flags are fixed false and the envelope is labelled SIMULATED.",
+    "requestLine": "POST /v1/telemetry",
+    "selfTestKicker": "BROWSER CRYPTO CHECK",
+    "selfTestTitle": "Reference vector self-test",
+    "selfTestRun": "Run self-test",
+    "selfTestText": "The SHA-256, HMAC-SHA256, SHA3-256, and canonical JSON code in this page is checked against a fixed envelope whose seal and signature were computed with Python hashlib and hmac from the reference security module. A pass shows the browser output matches that server implementation for this vector; it does not validate the server itself.",
+    "selfTest": {
+      "pass": "Pass · browser seal and signature match the reference vector.",
+      "fail": "Fail · browser output does not match the reference vector. Do not send these requests.",
+      "passToast": "Crypto self-test passed against the reference vector.",
+      "failToast": "Crypto self-test failed. Requests would not verify."
+    },
+    "portalKicker": "PUBLIC PORTAL · READ ONLY",
+    "portalTitle": "Observed deployment",
+    "portalTag": "Not connected",
+    "portalNote": "The portal and its route manifest were fetched once to confirm they respond. The console does not call it, submit to it, or treat its published figures as measurements.",
+    "portal": {
+      "chromagene": { "detail": "Fetched once; the route manifest returned both declared paths. Published performance figures are marketing claims, not measurements." }
+    }
+  },
+  "kernel": {
+    "eyebrow": "WEBAPP KERNEL · REAL BROWSER SENSORS",
+    "title": "Sensor kernel pipeline",
+    "description": "Run a windowed feature pipeline on live browser sensors or a virtual bench source. Output is a virtual LED only: no GPIO, no network, no human data is stored.",
+    "boundaryKicker": "DEVICE TELEMETRY · NOT A BIOSIGNAL",
+    "boundaryTitle": "Real browser sensors, virtual output.",
+    "boundaryText": "Microphone, motion, battery, and ambient-light drivers read your device's own sensors after you press start. Those readings are device telemetry, not EEG, EMG, or a medical measurement, and they never leave the page.",
+    "driverKicker": "WEBAPP-NATIVE DRIVERS",
+    "driverTitle": "Pick a sensor source",
+    "probeKicker": "Permission checked at start",
+    "driverGridLabel": "Sensor sources",
+    "pipelineKicker": "ACQUIRE → WINDOW → FEATURE → GATE → OUTPUT",
+    "pipelineTitle": "Pipeline stages",
+    "windowSize": "10-sample windows",
+    "stagesLabel": "Pipeline stages",
+    "stage": { "acquire": "Acquire", "window": "Window", "feature": "Feature", "gate": "Quality gate", "output": "Virtual output" },
+    "stageState": { "idle": "Idle", "active": "Running", "done": "Passed", "fault": "Fault" },
+    "consentLabel": "I understand the output is a virtual LED and no hardware, diagnosis, or network is involved.",
+    "featureThresholdLabel": "Feature threshold",
+    "qualityGateLabel": "Quality gate",
+    "start": "Start pipeline",
+    "stop": "Stop & return to neutral",
+    "resetLatch": "Clear safety latch",
+    "export": "Export report JSON",
+    "latchNote": "Three consecutive windows below the quality gate latched a safety stop. Output is neutral. Clear the latch to run again; nothing restarts automatically.",
+    "stabilityNote": "Automatic output is debounced: it needs a feature 8 points past the threshold for 2 windows, with at least 6 windows (about 5.4 s) between changes.",
+    "hint": {
+      "consent": "Acknowledge the simulation boundary to enable the pipeline.",
+      "unsupported": "This driver is unavailable in this browser. Choose another source.",
+      "ready": "Ready. Readings stay in this page and are not saved."
+    },
+    "metric": {
+      "samples": "Samples",
+      "samplesHint": "Individual readings received from the selected driver.",
+      "windows": "Windows",
+      "windowsHint": "Completed 10-sample evaluation windows.",
+      "quality": "Quality",
+      "qualityHint": "Share of valid readings in the last window.",
+      "feature": "Feature",
+      "featureHint": "Mean normalized reading scaled to 0–100.",
+      "output": "Virtual output",
+      "outputHint": "Virtual LED state only. No physical pin is driven."
+    },
+    "logKicker": "KERNEL EVENT STREAM",
+    "logTitle": "Pipeline log",
+    "clearLog": "Clear kernel log",
+    "logEmpty": "Start the pipeline to see stage and gate events here.",
+    "false": "False",
+    "status": { "latched": "Safety latch set", "running": "Running", "idle": "Idle", "ready": "Ready", "unsupported": "Unavailable", "checking": "Checking" },
+    "drivers": {
+      "virtual": { "label": "Virtual bench source", "summary": "Synthetic waveform generated in the page. No permission needed." },
+      "mic": { "label": "Microphone level", "summary": "Uses microphone RMS as a generic amplitude signal. No recording is kept." },
+      "motion": { "label": "Motion sensor", "summary": "Uses accelerometer deviation from gravity. Motion, not a biosignal." },
+      "battery": { "label": "Battery level", "summary": "Uses the device battery level as a slow-moving scalar." },
+      "ambient": { "label": "Ambient light", "summary": "Uses the illuminance sensor where the browser exposes it." }
+    },
+    "probe": {
+      "checking": "Checking availability in this browser.",
+      "failed": "The availability check failed for this source.",
+      "virtual": "Always available. Runs entirely in the page.",
+      "insecure": "Requires a secure context.",
+      "noMedia": "This browser does not expose media capture.",
+      "micPermission": "Microphone permission is requested when you press start.",
+      "noMotion": "This browser does not expose motion events.",
+      "motionPermission": "Motion permission is requested when you press start.",
+      "noBattery": "This browser does not expose the battery API.",
+      "battery": "Battery level is readable while the pipeline runs.",
+      "noAmbient": "This browser does not expose an ambient-light sensor.",
+      "ambient": "Ambient light may still be unavailable on this device."
+    },
+    "log": {
+      "started": "Pipeline started · {driver}",
+      "openFailed": "Driver could not open · {driver}. Output remains neutral.",
+      "poorWindow": "Window quality {quality}% below gate {gate}% · poor window {count} of 3",
+      "outputOn": "Virtual LED on · feature {feature} ≥ threshold {threshold}",
+      "outputOff": "Virtual LED neutral · feature {feature} < threshold {threshold}",
+      "safetyStop": "Safety stop · three windows below quality gate {gate}% · output neutral",
+      "userStop": "Run stopped by user · output neutral",
+      "stopped": "Run stopped · output neutral",
+      "latchCleared": "Safety latch cleared · output neutral · press start to run again",
+      "outputHeld": "Output held · feature {feature} near threshold {threshold} · waiting for a stable reading"
+    },
+    "toast": {
+      "openFailed": "That sensor could not be opened. Output stays neutral.",
+      "safetyStop": "Safety stop latched. Output returned to neutral.",
+      "stopped": "Pipeline stopped. Output is neutral.",
+      "exportError": "The kernel report could not be exported."
+    },
+    "exportNote": "Software pipeline report only. Virtual output, not a physical measurement or a validated interlock. Hardware, command, and release authorization remain false."
+  },
+  "doc": {
+    "overview": {
+      "eyebrow": "BIOBRIDGE CORE · FIELD GUIDE", "title": "A modular boundary between signals and systems",
+      "p1": "BioBridge is presented here as an open-source reference architecture for non-invasive biosignal research. The Manager loads drivers, the Scheduler coordinates periodic work, and an Event Bus decouples acquisition from output.",
+      "callout": "This miniapp is a simulation and browser-kernel interface. It does not acquire biological signals, connect to external hardware, provide diagnoses, or authorize physical experiments.",
+      "h2": "Explore the console", "li1": "Architecture: select modules to inspect responsibilities and file contracts.", "li2": "Signal lab: generate synthetic EEG or EMG and route a feature to a virtual LED.", "li3": "Sensor kernel: run a windowed pipeline on live browser sensors or a virtual bench source.", "li4": "Driver catalog: compare sensor, device, DSP, and quality interfaces.", "li5": "Safety & consent: review privacy defaults and test the modeled shutdown.",
+      "h3": "Design principles", "p2": "Small driver contracts, explicit configuration, bounded queues, structured logs, and neutral output states keep the framework understandable and extensible."
+    },
+    "quickstart": {
+      "eyebrow": "FIVE MINUTES · LOCAL ONLY", "title": "Run a synthetic signal-to-LED session",
+      "p1": "No installation, sensor, account, or network connection is needed for the browser simulation.",
+      "li1": "Open Signal lab and choose EEG or EMG.", "li2": "Select Stable, Noisy, or Dropout and choose an output mode.", "li3": "Adjust the feature threshold; automatic mode compares each window against it.", "li4": "Acknowledge the simulation consent and select Start simulation.", "li5": "Stop manually, or choose Dropout to observe the modeled three-window safety stop.",
+      "h2": "Reference Python quick start", "callout": "The commands below describe a separate hardware project scaffold. They are not executed by this miniapp. Real use requires compatible hardware, reviewed drivers, consent, and applicable approvals.",
+      "p2": "Export the structured event log as JSON for inspection. Only event summaries are exported; raw waveform windows are not retained."
+    },
+    "api": {
+      "eyebrow": "REFERENCE CONTRACTS", "title": "Extend at the edges, not in the core",
+      "p1": "Sensor and device drivers implement small asynchronous interfaces. The core depends on those contracts rather than vendor-specific implementations.",
+      "h2": "Sensor lifecycle", "h3": "Implementation checklist",
+      "li1": "Validate configuration and request explicit permission before connecting.", "li2": "Return timestamped packets with a documented shape and units.", "li3": "Handle timeouts, malformed packets, cancellation, and disconnects.", "li4": "Expose neutral or cleanup behavior and release all resources.",
+      "p2": "Use the Driver catalog to copy interface sketches. These are educational references, not production-ready hardware drivers."
+    },
+    "scaffold": {
+      "eyebrow": "REFERENCE PROJECT · OFFLINE FILES", "title": "A clear, extensible project scaffold",
+      "p1": "Use the annotated tree and downloadable reference files to plan a separate BioBridge project. The layout separates the async core, sensor adapters, output adapters, DSP utilities, examples, and mocked tests.",
+      "callout": "These files are educational starting points, not a production-ready or hardware-authorized project. Review every line, pin dependencies, and complete safety and ethics review before any external use.",
+      "h2": "What the layout preserves", "li1": "Manager, Scheduler, Event Bus, structured logging, and explicit consent boundaries.", "li2": "Small BaseSensor and BaseDevice contracts with vendor adapters at the edges.", "li3": "Default-disabled sensors, devices, and network transport in the reference configuration.", "li4": "Mocked PyTest stubs, an illustrative C++ BLE peripheral, and a reviewed firmware helper.",
+      "h3": "Files you can take with you", "p2": "Choose a file below to inspect, copy, or download it. The set includes the folder tree, README skeleton, requirements reference, default-disabled YAML configuration, CONTRIBUTING guide, ESP32 MQTT node sketch, and SG1–SG5 Python validation sweep. Downloads are generated locally; no repository is contacted."
+    },
+    "esp32": {
+      "eyebrow": "ESP32 · MQTT OVER TLS · SYNTHETIC DATA", "title": "Connect a reference IoT node",
+      "p1": "Download biobridge_esp32_node.ino to inspect or compile in a separate Arduino project. The sketch generates synthetic four-channel I/Q vectors and gesture tokens, wraps them in CRC-16 frames, and publishes JSON over encrypted MQTT.",
+      "callout": "Downloading or viewing this sketch does not connect the console to a broker or device. The sketch is an educational reference, not compiled or hardware-tested here. SIMULATED DATA — NOT A PHYSICAL MEASUREMENT.",
+      "h2": "Before compiling", "li1": "Install ESP32 Arduino core 3.x, PubSubClient 2.8+, and ArduinoJson 7.x using your board package manager.", "li2": "Replace the Wi-Fi, broker, device ID, username, and password placeholders locally. Never commit real credentials.", "li3": "Paste the CA that signed your broker certificate into BROKER_ROOT_CA. Keep certificate verification enabled; do not use setInsecure().", "li4": "Keep OUTPUT_PIN at -1 and both authorization flags false. The software gates are not a certified physical safety interlock.",
+      "h3": "MQTT topics", "p2": "PubSubClient uses QoS 0 for publish and subscribe. Messages include device_id, timestamp_ms, schema, simulation labeling, and frame_hex where applicable. Timestamps are milliseconds since boot; add trusted NTP if your broker requires epoch time.",
+      "h4": "Command envelope", "p3": "Publish a JSON object containing schema, device_id, a unique request_id, command, and a valid frame_hex to the command topic. PING returns PONG without actuation, including while disarmed. STOP requests neutral output. Other commands require valid frames and fail closed with DISARMED_SAFETY_GATE under the default configuration.",
+      "p4": "Use the file picker below to select biobridge_esp32_node.ino, then copy or download the complete sketch. Review the source and broker access controls before compiling; this console does not upload it.",
+      "callout2": "CRC-16 detects accidental corruption but does not authenticate a sender. Use TLS, broker authentication and ACLs, unique per-device credentials, bounded payloads, and an independently reviewed neutral-state disconnect path. A software pass is not physical validation."
+    },
+    "ethics": {
+      "eyebrow": "NON-INVASIVE · REVERSIBLE · ACCOUNTABLE", "title": "Safety and ethics are requirements",
+      "callout": "For research and education only. This software is not a medical device, diagnostic tool, treatment, or certified safety channel.",
+      "h2": "Before any human research", "li1": "Obtain informed, specific, revocable consent with a clear withdrawal path.", "li2": "Seek appropriate institutional ethics and regulatory review.", "li3": "Minimize collection, define retention, encrypt sensitive records, and restrict access.", "li4": "Use only approved non-invasive hardware and qualified oversight.", "li5": "Provide a visible stop control and independently reviewed fail-safe behavior.",
+      "h3": "Model boundaries", "p2": "A synthetic waveform and a modeled quality threshold cannot validate a physical interlock, measurement accuracy, or user safety.",
+      "li6": "Never connect this simulation to a person or living material.", "li7": "Do not infer medical, emotional, or cognitive states from these features.", "li8": "Do not represent modeled passes as physical validation or release approval."
+    },
+    "contributing": {
+      "eyebrow": "OPEN SOURCE · SHARED RESPONSIBILITY", "title": "License and contributing",
+      "p1": "The original project brief suggests an MIT License for newly authored BioBridge scaffold code. Add the full license text and confirm provenance before redistributing third-party material.",
+      "h2": "License suggestion", "p2": "MIT is permissive and suitable for a small reference framework, but it does not remove safety, privacy, regulatory, or ethical responsibilities. No license is granted by this console for external repository content.",
+      "h3": "Contribution workflow", "li1": "Open an issue describing the driver contract, threat model, and test plan.", "li2": "Keep changes small and preserve existing users' configuration and stored data.", "li3": "Add unit tests with mocked sensors and devices; never require human subjects for CI.", "li4": "Document limitations, safety behavior, logging, and migration notes in the pull request.",
+      "h4": "Review priorities", "li5": "Fail-closed behavior and neutral output on every error path.", "li6": "Consent, privacy, accessibility, and clear non-medical labeling.", "li7": "Reproducible tests that distinguish software checks from physical validation.",
+      "callout": "Do not submit real biosignal recordings, personal data, credentials, or unredacted logs. Use synthetic fixtures only."
+    }
+  }
+}

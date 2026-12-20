@@ -1,0 +1,18 @@
+{
+  "name": "BioBridge Simulation Console",
+  "short_name": "BioBridge",
+  "description": "Synthetic EEG/EMG signal-to-device simulation console. No hardware, no diagnosis, no physical control.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3f5f0",
+  "theme_color": "#0f4d37",
+  "categories": ["utilities", "education"],
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icons/icon-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

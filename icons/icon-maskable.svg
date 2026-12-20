@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BioBridge maskable">
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="#0f4d37"/>
+  <path d="M96 256h56l26-92 52 184 40-132 30 60h108" fill="none" stroke="#d8ef8b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="416" cy="256" r="18" fill="#d8ef8b"/>
+</svg>
