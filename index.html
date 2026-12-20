@@ -53,6 +53,7 @@
           <button class="nav-item" type="button" data-view="protocol"><svg class="icon"><use href="#i-wave"></use></svg><span data-i18n="nav.protocol">Protocol lab</span></button>
           <button class="nav-item" type="button" data-view="kernel"><svg class="icon"><use href="#i-box"></use></svg><span data-i18n="nav.kernel">Sensor kernel</span></button>
           <button class="nav-item" type="button" data-view="repos"><svg class="icon"><use href="#i-book"></use></svg><span data-i18n="nav.repos">Repo bridge</span></button>
+          <button class="nav-item" type="button" data-view="dna"><svg class="icon"><use href="#i-wave"></use></svg><span data-i18n="nav.dna">DNA lab</span></button>
           <button class="nav-item" type="button" data-view="deploy"><svg class="icon"><use href="#i-rocket"></use></svg><span data-i18n="nav.deploy">Deploy</span></button>
           <button class="nav-item" type="button" data-view="verify"><svg class="icon"><use href="#i-check"></use></svg><span data-i18n="nav.verify">Verification</span></button>
           <button class="nav-item" type="button" data-view="governance"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.governance">Safety &amp; consent</span></button>
@@ -482,6 +483,72 @@
             <div class="card-header"><div><p class="section-kicker" data-i18n="repos.portalKicker">PUBLIC PORTAL · READ ONLY</p><h2 data-i18n="repos.portalTitle">Observed deployment</h2></div><span class="tag neutral" data-i18n="repos.portalTag">Not connected</span></div>
             <ul id="repoPortalList" class="repo-source-list"></ul>
             <p class="field-hint" data-i18n="repos.portalNote">The portal and its route manifest were fetched once to confirm they respond. The console does not call it, submit to it, or treat its published figures as measurements.</p>
+          </article>
+        </section>
+
+        <section id="view-dna" class="view" aria-labelledby="dnaTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="dna.eyebrow">dna.eyebrow</p><h1 id="dnaTitle" data-i18n="dna.title">dna.title</h1><p class="page-description" data-i18n="dna.description">dna.description</p></div>
+            <span id="dnaStatus" class="tag neutral" data-i18n="dna.tag">dna.tag</span>
+          </div>
+          <article class="card kernel-boundary">
+            <div><p class="section-kicker" data-i18n="dna.boundaryKicker">dna.boundaryKicker</p><h2 data-i18n="dna.boundaryTitle">dna.boundaryTitle</h2><p data-i18n="dna.boundaryText">dna.boundaryText</p></div>
+            <dl class="interlock-flags"><div><dt>hardware_authorized</dt><dd data-i18n="repos.false">False</dd></div><div><dt>command_authorized</dt><dd data-i18n="repos.false">False</dd></div><div><dt>biological_execution</dt><dd data-i18n="repos.false">False</dd></div></dl>
+          </article>
+          <article class="card dna-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="dna.specimenKicker">dna.specimenKicker</p><h2 data-i18n="dna.specimenTitle">dna.specimenTitle</h2></div><span class="tag neutral" data-i18n="dna.specimenTag">dna.specimenTag</span></div>
+            <label class="bridge-field"><span data-i18n="dna.specimenLabel">dna.specimenLabel</span><select id="dnaSpecimenSelect"></select></label>
+            <dl id="dnaSummary" class="repo-facts"></dl>
+            <p id="dnaOrf" class="dna-orf"></p>
+          </article>
+          <div class="repo-contract-grid">
+            <article class="card dna-panel">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="dna.guidesKicker">dna.guidesKicker</p><h2 data-i18n="dna.guidesTitle">dna.guidesTitle</h2></div></div>
+              <ul id="dnaGuideList" class="dna-guide-list"></ul>
+              <p class="field-hint" data-i18n="dna.guidesNote">dna.guidesNote</p>
+            </article>
+            <article class="card dna-panel">
+              <div class="card-header"><div><p class="section-kicker" data-i18n="dna.mapKicker">dna.mapKicker</p><h2 data-i18n="dna.mapTitle">dna.mapTitle</h2></div></div>
+              <ul id="dnaMapList" class="dna-guide-list"></ul>
+              <p class="field-hint" data-i18n="dna.mapNote">dna.mapNote</p>
+            </article>
+          </div>
+          <article class="card dna-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="dna.variantsKicker">dna.variantsKicker</p><h2 data-i18n="dna.variantsTitle">dna.variantsTitle</h2></div></div>
+            <ul id="dnaVariantList" class="dna-guide-list"></ul>
+            <p class="field-hint" data-i18n="dna.variantsNote">dna.variantsNote</p>
+          </article>
+          <article class="card dna-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="dna.policyKicker">dna.policyKicker</p><h2 data-i18n="dna.policyTitle">dna.policyTitle</h2></div></div>
+            <div class="bridge-form">
+              <label class="bridge-field"><span data-i18n="dna.editTypeLabel">dna.editTypeLabel</span><select id="dnaEditType"><option value="SOMATIC">SOMATIC</option><option value="THERAPEUTIC" selected="">THERAPEUTIC</option><option value="ENHANCEMENT">ENHANCEMENT</option><option value="GERMLINE">GERMLINE</option></select></label>
+              <label class="bridge-field"><span data-i18n="dna.consentLabel">dna.consentLabel</span><select id="dnaConsent"><option value="NONE">NONE</option><option value="INFORMED">INFORMED</option><option value="EXPLICIT" selected="">EXPLICIT</option><option value="SOVEREIGN">SOVEREIGN</option></select></label>
+            </div>
+            <div class="kernel-actions bridge-actions"><button id="dnaEvaluate" class="button primary" type="button"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="dna.evaluate">dna.evaluate</span></button></div>
+            <div id="dnaEthicsResult" class="dna-policy"></div>
+            <p id="dnaEthicsSignature" class="field-hint"></p>
+          </article>
+          <article class="card dna-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="dna.bundleKicker">dna.bundleKicker</p><h2 data-i18n="dna.bundleTitle">dna.bundleTitle</h2></div><span id="dnaValidationTag" class="tag neutral" data-i18n="dna.notValidated">dna.notValidated</span></div>
+            <p data-i18n="dna.bundleText">dna.bundleText</p>
+            <div class="kernel-actions bridge-actions">
+              <button id="dnaBuildBundle" class="button primary" type="button"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="dna.buildBundle">dna.buildBundle</span></button>
+              <button id="dnaValidate" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="dna.validate">dna.validate</span></button>
+              <button id="dnaCopyBundle" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="dna.copyBundle">dna.copyBundle</span></button>
+              <button id="dnaDownloadBundle" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="dna.downloadBundle">dna.downloadBundle</span></button>
+            </div>
+            <p id="dnaBundleEmpty" class="empty-state" data-i18n="dna.bundleEmpty">dna.bundleEmpty</p>
+            <div id="dnaBundleBlock" hidden="">
+              <pre id="dnaBundlePreview" class="code-block bridge-preview"></pre>
+              <p id="dnaBundleMeta" class="field-hint"></p>
+              <ul id="dnaValidationList" class="interlock-results"></ul>
+              <p id="dnaValidationErrors" class="safety-note" hidden=""></p>
+            </div>
+          </article>
+          <article class="card dna-panel">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="dna.selfTestKicker">dna.selfTestKicker</p><h2 data-i18n="dna.selfTestTitle">dna.selfTestTitle</h2></div><button id="dnaSelfTest" class="button secondary small" type="button"><svg class="icon"><use href="#i-check"></use></svg><span data-i18n="dna.selfTestRun">dna.selfTestRun</span></button></div>
+            <p data-i18n="dna.selfTestText">dna.selfTestText</p>
+            <p id="dnaSelfTestResult" class="bridge-test" role="status" aria-live="polite"></p>
           </article>
         </section>
 

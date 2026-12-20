@@ -20,6 +20,7 @@
     "protocol": "Protocol lab",
     "kernel": "Sensor kernel",
     "repos": "Repo bridge",
+    "dna": "DNA lab",
     "deploy": "Deploy",
     "verify": "Verification",
     "governance": "Safety & consent",
