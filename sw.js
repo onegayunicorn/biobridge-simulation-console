@@ -4,7 +4,7 @@
  * them from cache afterwards. It deliberately never caches cross-origin
  * requests (GitHub, CDNs) so a token can never be stored or replayed here.
  */
-const CACHE = 'biobridge-shell-v3';
+const CACHE = 'biobridge-shell-v4';
 const SHELL = [
   './',
   './index.html',
@@ -32,6 +32,9 @@ const SHELL = [
   './verify.js',
   './verify_vectors.js',
   './verify_controller.js',
+  './dna_lab.js',
+  './dna_lab_controller.js',
+  './dna_vectors.js',
   './pwa.js',
   './locales/en.json',
   './manifest.webmanifest',

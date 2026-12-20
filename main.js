@@ -8,6 +8,7 @@ import { KernelController } from './kernel.js';
 import { RepoBridgeController } from './repos.js';
 import { DeployController } from './deploy.js';
 import { VerificationController } from './verify_controller.js';
+import { DnaLabController } from './dna_lab_controller.js';
 import { initPwa } from './pwa.js';
 import { scaffoldFiles } from './scaffold.js';
 
@@ -62,6 +63,7 @@ const kernel = new KernelController({ t, toast, downloadTextFile });
 const repoBridge = new RepoBridgeController({ t, toast, copyText, downloadTextFile, kernel });
 const deploy = new DeployController({ t, toast });
 const verify = new VerificationController({ t, toast, downloadTextFile });
+const dnaLab = new DnaLabController({ t, toast, downloadTextFile });
 let selectedDriver = drivers[0].id;
 let activeView = 'architecture';
 let activeDocumentText = '';
@@ -329,6 +331,7 @@ async function init() {
     repoBridge.init();
     deploy.init();
     verify.init();
+    dnaLab.init();
     import('./verify.js').then(({ runVerification }) => {
       const r = runVerification();
       console.log('VERIFY_SUMMARY', JSON.stringify(r.summary), JSON.stringify(r.results.filter((x) => !x.passed).map((x) => x.name)));
