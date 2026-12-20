@@ -22,6 +22,9 @@ const element = (tag, className, text) => {
 };
 
 const EDIT_TYPES = ['SOMATIC', 'THERAPEUTIC', 'ENHANCEMENT', 'GERMLINE'];
+// Sovereign DNA Lab export rule: Bio-Bridge bundles are only issued under these policies.
+// Enhancement (BIO-003) and germline (BIO-001) are never exported.
+const BRIDGE_EXPORT_POLICIES = ['BIO-002', 'BIO-004'];
 const CONSENTS = ['NONE', 'INFORMED', 'EXPLICIT', 'SOVEREIGN'];
 
 export class DnaLabController {
@@ -207,7 +210,14 @@ export class DnaLabController {
         return;
       }
       const decision = this.lastDecision || evaluateEthics({ editType: 'THERAPEUTIC', consent: 'EXPLICIT', simulation: true, evidenceLevel: 'L0' });
-      const policyId = decision.allowed && decision.policy ? decision.policy.id : 'BIO-002';
+      const exportable = Boolean(decision.allowed && decision.policy && BRIDGE_EXPORT_POLICIES.includes(decision.policy.id));
+      if (!exportable) {
+        this.bundle = null;
+        this.renderBundle();
+        this.toast(this.t('dna.exportBlocked'), 'error');
+        return;
+      }
+      const policyId = decision.policy.id;
       this.bundle = await buildCandidateBundle({
         specimenCode: this.specimen.code,
         reference: this.specimen.reference_seq,
@@ -394,6 +404,13 @@ export class DnaLabController {
     // Germline must always be denied.
     const germline = evaluateEthics({ editType: 'GERMLINE', consent: 'SOVEREIGN', simulation: true, evidenceLevel: 'L0' });
     results.push({ name: 'policy:germlineBlocked', passed: germline.allowed === false, expected: false, actual: germline.allowed });
+
+    // Export rule: enhancement may be simulated under sovereign consent but never exported as a bundle.
+    const enhancement = evaluateEthics({ editType: 'ENHANCEMENT', consent: 'SOVEREIGN', simulation: true, evidenceLevel: 'L0' });
+    const enhancementExportable = Boolean(enhancement.allowed && enhancement.policy && BRIDGE_EXPORT_POLICIES.includes(enhancement.policy.id));
+    results.push({ name: 'export:enhancementBlocked', passed: enhancementExportable === false, expected: false, actual: enhancementExportable });
+    const germlineExportable = Boolean(germline.allowed && germline.policy && BRIDGE_EXPORT_POLICIES.includes(germline.policy.id));
+    results.push({ name: 'export:germlineBlocked', passed: germlineExportable === false, expected: false, actual: germlineExportable });
 
     const passed = results.filter((item) => item.passed).length;
     const failed = results.length - passed;

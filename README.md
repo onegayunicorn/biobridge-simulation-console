@@ -39,6 +39,14 @@ Synthetic data only. No hardware, no diagnosis, no physical control, no medical 
 Germline edits are always blocked. BIO-002 (somatic therapeutic) and BIO-004 (research
 plane isolation) are the only policies that may permit a dry-run candidate bundle.
 
+Export rule (confirmed by Sovereign DNA Lab, `buildBioBridgeBundle`): enhancement (BIO-003)
+may be simulated under SOVEREIGN consent in the lab, but Bio-Bridge bundles are never
+exported for it. The DNA page refuses export for any policy outside BIO-002/BIO-004,
+including a denied germline request. The self-test checks both cases.
+
+Crypto: seals and digests use Web Crypto (`crypto.subtle`) only. No Node `require("crypto")`
+fallback exists in the workspace.
+
 ## Run
 
 Open `index.html` in a browser. No build step is required.

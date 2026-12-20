@@ -838,6 +838,7 @@
     "noBundle": "Build a bundle first.",
     "bundleBuilt": "Bundle built from the local specimen.",
     "bundleFailed": "The bundle could not be built.",
+    "exportBlocked": "Export blocked: the lab only exports somatic therapeutic (BIO-002) or research isolation (BIO-004) bundles.",
     "copied": "Bundle JSON copied.",
     "copyFailed": "Could not copy the bundle.",
     "validBundle": "Verified",
