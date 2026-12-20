@@ -54,6 +54,7 @@
           <button class="nav-item" type="button" data-view="kernel"><svg class="icon"><use href="#i-box"></use></svg><span data-i18n="nav.kernel">Sensor kernel</span></button>
           <button class="nav-item" type="button" data-view="repos"><svg class="icon"><use href="#i-book"></use></svg><span data-i18n="nav.repos">Repo bridge</span></button>
           <button class="nav-item" type="button" data-view="deploy"><svg class="icon"><use href="#i-rocket"></use></svg><span data-i18n="nav.deploy">Deploy</span></button>
+          <button class="nav-item" type="button" data-view="verify"><svg class="icon"><use href="#i-check"></use></svg><span data-i18n="nav.verify">Verification</span></button>
           <button class="nav-item" type="button" data-view="governance"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.governance">Safety &amp; consent</span></button>
           <button class="nav-item" type="button" data-view="production"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.production">Production review</span></button>
           <button class="nav-item" type="button" data-view="interlocks"><svg class="icon"><use href="#i-shield"></use></svg><span data-i18n="nav.interlocks">SG1–SG5 validator</span></button>
@@ -529,6 +530,34 @@
             <div class="kernel-actions bridge-actions">
               <button id="deployCopy" class="button secondary small" type="button" disabled=""><svg class="icon"><use href="#i-copy"></use></svg><span data-i18n="deploy.summaryCopy">Copy summary</span></button>
             </div>
+          </article>
+        </section>
+
+        <section id="view-verify" class="view" aria-labelledby="verifyTitle" hidden="">
+          <div class="page-heading split-heading compact-heading">
+            <div><p class="eyebrow" data-i18n="verify.eyebrow">REFERENCE VECTORS · SHIPPED CODE</p><h1 id="verifyTitle" data-i18n="verify.title">Verification suite</h1><p class="page-description" data-i18n="verify.description">Runs the hashing, signing, canonical JSON, CRC, and frame code this app actually ships, and compares every result against values computed independently with Python.</p></div>
+            <span id="verifyStatusTag" class="tag neutral" data-i18n="verify.notRun">Not run</span>
+          </div>
+          <article class="card interlock-boundary">
+            <div><p class="section-kicker" data-i18n="verify.boundaryKicker">READ-ONLY · NO NETWORK</p><h2 data-i18n="verify.boundaryTitle">Same code, independent expectations.</h2><p data-i18n="verify.boundaryText">The expected values were produced with Python's hashlib, hmac, and json from the reference telemetry service and the standalone SG1–SG5 validator. This suite calls no network endpoint, reads no sensor, and stores nothing.</p></div>
+            <dl class="interlock-flags"><div><dt>hardware_authorized</dt><dd data-i18n="verify.false">False</dd></div><div><dt>command_authorized</dt><dd data-i18n="verify.false">False</dd></div><div><dt>release_authorized</dt><dd data-i18n="verify.false">False</dd></div></dl>
+          </article>
+          <article class="card interlock-runner">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="verify.runnerKicker">DETERMINISTIC CHECKS</p><h2 data-i18n="verify.runnerTitle">Verify the shipped implementation</h2></div><span class="tag neutral" data-i18n="verify.simulated">Simulated</span></div>
+            <p class="interlock-runner-intro" data-i18n="verify.runnerIntro">Covers SHA-256, SHA3-256, HMAC-SHA256, Python-compatible float serialisation, CRC-16/CCITT-FALSE, synthetic frame validation, the telemetry.v1 canonical envelope, and the evidence hash chain.</p>
+            <div class="interlock-actions"><button id="verifyRun" class="button primary" type="button"><svg class="icon"><use href="#i-play"></use></svg><span data-i18n="verify.run">Run verification suite</span></button><button id="verifyExport" class="button secondary" type="button" disabled=""><svg class="icon"><use href="#i-download"></use></svg><span data-i18n="verify.export">Export report JSON</span></button></div>
+            <p id="verifyStatus" class="interlock-status" role="status" aria-live="polite"></p>
+            <div class="interlock-summary"><div><strong id="verifyPassedCount">0</strong><span data-i18n="verify.passedLabel">Passed</span></div><div><strong id="verifyFailedCount">0</strong><span data-i18n="verify.failedLabel">Failed</span></div><div><strong id="verifyTotalCount">0</strong><span data-i18n="verify.totalLabel">Checks</span></div><p id="verifyProgressLabel"></p></div>
+            <div id="verifyProgress" class="interlock-progress" role="progressbar" aria-label="Passed verification checks" data-i18n-aria-label="verify.progressLabel" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><span id="verifyProgressMeter"></span></div>
+          </article>
+          <article class="card interlock-results-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="verify.groupsKicker">BY AREA</p><h2 data-i18n="verify.groupsTitle">Coverage</h2></div></div>
+            <div id="verifyGroupCards" class="interlock-gate-grid"></div>
+          </article>
+          <article class="card interlock-results-card">
+            <div class="card-header"><div><p class="section-kicker" data-i18n="verify.resultsKicker">CHECK-LEVEL RESULTS</p><h2 data-i18n="verify.resultsTitle">Expected against observed</h2></div></div>
+            <p id="verifyEmpty" class="empty-state" data-i18n="verify.empty">Run the suite to see each check, its expected value, and what the shipped code produced.</p>
+            <ul id="verifyResults" class="interlock-results" hidden=""></ul>
           </article>
         </section>
 

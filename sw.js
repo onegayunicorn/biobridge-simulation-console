@@ -4,7 +4,7 @@
  * them from cache afterwards. It deliberately never caches cross-origin
  * requests (GitHub, CDNs) so a token can never be stored or replayed here.
  */
-const CACHE = 'biobridge-shell-v2';
+const CACHE = 'biobridge-shell-v3';
 const SHELL = [
   './',
   './index.html',
@@ -29,6 +29,9 @@ const SHELL = [
   './interlock_script.js',
   './esp32_node.js',
   './deploy.js',
+  './verify.js',
+  './verify_vectors.js',
+  './verify_controller.js',
   './pwa.js',
   './locales/en.json',
   './manifest.webmanifest',
@@ -58,16 +61,25 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => {
+  event.respondWith((async () => {
+    const cached = await caches.match(request, { ignoreSearch: true });
+    try {
+      // Network first for same-origin app files: a published update must
+      // never be masked by an older cached shell. The cache stays as the
+      // offline fallback.
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        const copy = response.clone();
+        caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+      }
+      return response;
+    } catch {
       if (cached) return cached;
-      return fetch(request).then((response) => {
-        if (response && response.ok && response.type === 'basic') {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
-        }
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
-  );
+      if (request.mode === 'navigate') {
+        const shell = await caches.match('./index.html');
+        if (shell) return shell;
+      }
+      return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+    }
+  })());
 });

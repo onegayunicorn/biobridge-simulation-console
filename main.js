@@ -7,6 +7,7 @@ import { SubmissionReviewController } from './submission.js';
 import { KernelController } from './kernel.js';
 import { RepoBridgeController } from './repos.js';
 import { DeployController } from './deploy.js';
+import { VerificationController } from './verify_controller.js';
 import { initPwa } from './pwa.js';
 import { scaffoldFiles } from './scaffold.js';
 
@@ -60,6 +61,7 @@ const submission = new SubmissionReviewController({ t, toast, confirm: confirmAc
 const kernel = new KernelController({ t, toast, downloadTextFile });
 const repoBridge = new RepoBridgeController({ t, toast, copyText, downloadTextFile, kernel });
 const deploy = new DeployController({ t, toast });
+const verify = new VerificationController({ t, toast, downloadTextFile });
 let selectedDriver = drivers[0].id;
 let activeView = 'architecture';
 let activeDocumentText = '';
@@ -90,6 +92,7 @@ function switchView(view, focus = false) {
   if (view === 'protocol') protocol.handleViewEnter();
   if (view === 'repos') repoBridge.refresh();
   if (view === 'deploy') deploy.refresh();
+  if (view === 'verify') verify.run();
   if (focus) {
     byId('mainContent').focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -325,6 +328,11 @@ async function init() {
     await kernel.init();
     repoBridge.init();
     deploy.init();
+    verify.init();
+    import('./verify.js').then(({ runVerification }) => {
+      const r = runVerification();
+      console.log('VERIFY_SUMMARY', JSON.stringify(r.summary), JSON.stringify(r.results.filter((x) => !x.passed).map((x) => x.name)));
+    }).catch((e) => console.warn('VERIFY_ERROR', e));
     initPwa({ t, toast });
     kernel.onWindow = () => repoBridge.refresh();
     await submission.init();

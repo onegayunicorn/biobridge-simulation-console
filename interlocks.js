@@ -40,6 +40,10 @@ function canonical(value) {
 
 async function sha256(text) {
   const bytes = new TextEncoder().encode(text);
+  return sha256Bytes(bytes);
+}
+
+async function sha256Bytes(bytes) {
   const digest = await window.crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest)).map((byte) => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -149,7 +153,9 @@ class Controller {
       return this.reject('SG4', 'Telemetry timeout exceeded');
     }
     this.lastTelemetry = now;
-    await this.evidence.append('SG5', `Valid synthetic telemetry; frame_sha256=${await sha256(frameHex)}`);
+    // The reference hashes the decoded frame bytes, not the hex text.
+    const frameBytes = new Uint8Array(raw);
+    await this.evidence.append('SG5', `Valid synthetic telemetry; frame_sha256=${await sha256Bytes(frameBytes)}`);
     return { status: this.status, gate: 'SG5', output: this.output };
   }
   async checkLink(now, linked = true) {

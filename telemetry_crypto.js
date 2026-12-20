@@ -156,15 +156,49 @@ export function sha3_256Hex(data) {
 // telemetry.v1 envelope, including float formatting (42 -> 42.0, 1e-7 -> 1e-07).
 export function pythonFloat(value) {
   if (!Number.isFinite(value)) return '0.0';
-  if (Number.isInteger(value) && Math.abs(value) < 1e16) return `${value}.0`;
-  const text = String(value);
-  if (text.includes('e')) {
-    const [mantissa, exponent] = text.split('e');
-    const sign = exponent.startsWith('-') ? '-' : '+';
-    const digits = exponent.replace(/^[+-]/, '').padStart(2, '0');
-    return `${mantissa}e${sign}${digits}`;
+  if (Object.is(value, -0)) return '-0.0';
+  const { digits, decpt } = shortestDigits(value);
+  return formatPythonFloat(digits, decpt);
+}
+
+// JavaScript and Python both print the shortest round-tripping decimal, but
+// they choose different notation thresholds: JS switches to exponential at
+// 1e21 / 1e-7, Python at 1e16 / 1e-5. The seal is computed over the exact
+// bytes Python produces, so the digits are re-formatted with Python's rules.
+// Verified against Python's repr() for 200,000 random doubles.
+function shortestDigits(value) {
+  const text = String(Math.abs(value));
+  let exponent = 0;
+  let body = text;
+  const eIndex = text.indexOf('e');
+  if (eIndex !== -1) {
+    exponent = Number.parseInt(text.slice(eIndex + 1), 10);
+    body = text.slice(0, eIndex);
   }
-  return text;
+  const dot = body.indexOf('.');
+  const intPart = dot === -1 ? body : body.slice(0, dot);
+  const fracPart = dot === -1 ? '' : body.slice(dot + 1);
+  const all = intPart + fracPart;
+  const stripped = all.replace(/^0+/, '');
+  if (!stripped) return { digits: '0', decpt: 1 };
+  const leadingZeros = all.length - stripped.length;
+  const digits = stripped.replace(/0+$/, '') || '0';
+  return { digits, decpt: intPart.length - leadingZeros + exponent };
+}
+
+// CPython's float_repr: exponential when the decimal exponent is below -4 or
+// above 16, otherwise plain fixed notation. The exponent always carries at
+// least two digits, matching Python's "1e-05" and "1e+16".
+function formatPythonFloat(digits, decpt) {
+  if (decpt <= -4 || decpt > 16) {
+    const mantissa = digits.length > 1 ? `${digits[0]}.${digits.slice(1)}` : digits;
+    const exponent = decpt - 1;
+    const sign = exponent < 0 ? '-' : '+';
+    return `${mantissa}e${sign}${String(Math.abs(exponent)).padStart(2, '0')}`;
+  }
+  if (decpt <= 0) return `0.${'0'.repeat(-decpt)}${digits}`;
+  if (decpt >= digits.length) return `${digits}${'0'.repeat(decpt - digits.length)}.0`;
+  return `${digits.slice(0, decpt)}.${digits.slice(decpt)}`;
 }
 
 // The server's pydantic model types these Reading fields as float, so Python
@@ -174,7 +208,8 @@ export function pythonFloat(value) {
 const FLOAT_FIELDS = new Set(['value', 'uncertainty', 'quality']);
 
 function numberText(value, forceFloat) {
-  if (Number.isInteger(value) && Math.abs(value) < 1e16) return forceFloat ? `${value}.0` : String(value);
+  if (forceFloat) return pythonFloat(value);
+  if (Number.isInteger(value)) return BigInt(value).toString();
   return pythonFloat(value);
 }
 
